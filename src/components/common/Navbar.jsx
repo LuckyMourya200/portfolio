@@ -19,7 +19,7 @@ const Navbar = ({
 
   const handleDownload = () => {
     const cvUrl =
-      "https://s3.ap-south-1.amazonaws.com/developerlucky.in/LuckyMourya.pdf";
+      "https://drive.google.com/file/d/1l3T-hGlm8Fc_TfEls3V_YkpW0ax07Pt1/view";
     window.open(cvUrl, "_blank");
   };
 
