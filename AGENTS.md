@@ -310,3 +310,9 @@ The 6-phase Redesign Implementation Roadmap was fully executed:
 5. Experience timelines were simplified and About cards updated.
 6. Reduced motion and focus states were validated.
 The build runs perfectly and the design achieves a premium, Apple-inspired aesthetic.
+
+## 22. Content & Live-Links Overhaul (2026-12-26)
+
+- **Strict Live-Links Only**: Removed `Ximkart Backend`, `Adarth Backend`, and dead PoppyGrid iOS links so every link on `developerlucky.in` resolves to a live App Store, Google Play, or production web destination (`Slayd`, `Oaysis`, `PoppyGrid & PoppyGrid Business [Android]`, `This or That`, `Codewords`).
+- **Local Resume Delivery**: Replaced the outdated Google Drive link in `Navbar.jsx` with `/Lucky_Mourya_Resume.pdf` (served from `public/Lucky_Mourya_Resume.pdf` and auto-synced by `/Users/lucky/Desktop/my/resume_engine/generate_resume.mjs --base`).
+- **Senior Copy & Verified Credentials**: Upgraded Hero, Projects, Experience, and Stack copy to concise, factual senior engineering proof and added verified Anthropic certifications (`Claude Code in Action` & `Claude 101`).

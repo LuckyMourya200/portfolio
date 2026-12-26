@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
+import { track } from "@vercel/analytics/react";
 import "./navbar.css";
 
 const Navbar = ({
-  menuItems = ["Home", "About", "Experience", "Projects", "Contact me"],
+  menuItems = ["Home", "Projects", "Experience", "About", "Contact me"],
   buttonText = "Resume",
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -18,9 +19,8 @@ const Navbar = ({
   }, []);
 
   const handleDownload = () => {
-    const cvUrl =
-      "https://drive.google.com/file/d/1l3T-hGlm8Fc_TfEls3V_YkpW0ax07Pt1/view";
-    window.open(cvUrl, "_blank");
+    track("Downloaded Resume");
+    window.open("/Lucky_Mourya_Resume.pdf", "_blank", "noopener,noreferrer");
   };
 
   const handleScroll = (e, section) => {

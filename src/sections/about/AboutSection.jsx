@@ -12,8 +12,8 @@ const services = [
         <line x1="14" y1="4" x2="10" y2="20"></line>
       </svg>
     ),
-    title: "Full Stack Development",
-    description: "Design & develop scalable web applications using Nest.js, React, and MongoDB. Expertise in REST APIs and MongoDB aggregation pipelines.",
+    title: "React Native & Expo",
+    description: "iOS and Android apps built for 60fps feeds, gesture-driven sheets, universal deep linking, FCM push, In-App Purchases, and store releases.",
   },
   {
     icon: (
@@ -22,8 +22,8 @@ const services = [
         <line x1="12" y1="18" x2="12.01" y2="18"></line>
       </svg>
     ),
-    title: "Mobile App Development",
-    description: "Build cross-platform apps with React Native. Published 4+ Play Store apps with 15K+ downloads, integrated Firebase analytics.",
+    title: "Full-Stack Web & APIs",
+    description: "End-to-end web storefronts and internal tools with React, TypeScript, Django REST, NestJS, and Java 17 Spring Boot.",
   },
   {
     icon: (
@@ -34,8 +34,8 @@ const services = [
         <line x1="6" y1="18" x2="6.01" y2="18"></line>
       </svg>
     ),
-    title: "Backend Systems",
-    description: "Develop secure Spring Boot backends. Government API integration specialist (E-Way Bill systems), JWT/Spring Security implementation.",
+    title: "Payments, Data & AI",
+    description: "Razorpay checkout flows, PostgreSQL and MongoDB query optimization, WebSockets, Gemini/vector classification, and PostHog funnels.",
   },
   {
     icon: (
@@ -43,8 +43,8 @@ const services = [
         <path d="M18 10h-.01c.01-.16.01-.32.01-.48A5.5 5.5 0 0 0 12.5 4a5.52 5.52 0 0 0-5.11 3.5C4.45 8 2 10.45 2 13.5A5.5 5.5 0 0 0 7.5 19h10a4.5 4.5 0 0 0 4.5-4.5 4.5 4.5 0 0 0-4-4.5z"></path>
       </svg>
     ),
-    title: "Cloud DevOps",
-    description: "Cloud infrastructure management and Dockerized deployments. Experienced with AWS (EC2, S3), CI/CD pipelines, and NGINX configurations.",
+    title: "Cloud & Delivery",
+    description: "Dockerized deployments on AWS (EC2, S3) behind NGINX with automated CI/CD and zero-handholding delivery.",
   },
 ];
 
@@ -93,10 +93,10 @@ const AboutSection = () => {
     <SectionWrapper id="about" className="about-section">
       <div className="about-content-wrapper">
         <div className="about-text-col">
-          <span className="about-label">Capability</span>
-          <h2 className="about-title">Core Competencies</h2>
+          <span className="about-label">What I Ship</span>
+          <h2 className="about-title">Stack &amp; Focus</h2>
           <p className="about-description">
-            I am a full-stack developer with experience taking applications from initial design to App Store deployment and managing the underlying cloud infrastructure.
+            I take products end-to-end — mobile UI, web storefront, backend APIs, payments, and store release — without splitting ownership across three handoffs.
           </p>
         </div>
 

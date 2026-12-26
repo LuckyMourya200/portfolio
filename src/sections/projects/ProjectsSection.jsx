@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./footersection.css";
-import adarth from "../../assets/projects/adarth.webp";
-import backend from "../../assets/projects/backend.webp";
 import oaysis from "../../assets/projects/oaysis.webp";
 import { track } from "@vercel/analytics/react";
 
@@ -10,8 +8,8 @@ const ProjectsSection = () => {
   const categories = useMemo(
     () => [
       { id: 1, name: "All" },
-      { id: 2, name: "Mobile Apps" },
-      { id: 3, name: "Backend" },
+      { id: 2, name: "Commerce & Social" },
+      { id: 3, name: "Multiplayer Games" },
     ],
     []
   );
@@ -28,123 +26,105 @@ const ProjectsSection = () => {
   const projects = [
     {
       title: "Slayd",
-      image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/78/6b/a5786be3-d653-c35b-c35d-d0e1f6bc29c1/Placeholder.mill/400x400bb-75.webp",
+      image:
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/78/6b/a5786be3-d653-c35b-c35d-d0e1f6bc29c1/Placeholder.mill/400x400bb-75.webp",
       links: [
         { label: "Web App", url: "https://slayd.in/" },
-        { label: "iOS", url: "https://apps.apple.com/in/app/slayd-app/id6749233916" },
-        { label: "Android", url: "https://play.google.com/store/apps/details?id=com.slayd.tech&hl=en_IN" },
+        {
+          label: "iOS App Store",
+          url: "https://apps.apple.com/in/app/slayd-app/id6749233916",
+        },
+        {
+          label: "Google Play",
+          url: "https://play.google.com/store/apps/details?id=com.slayd.tech&hl=en_IN",
+        },
       ],
-      description: "Built a fashion commerce app with React Native, React, Django, and Razorpay.",
+      description:
+        "Full-stack fashion commerce across React Native (iOS & Android), React web, and Django REST.",
       points: [
-        "Cut re-renders by 30% and API calls by 35% for smoother performance",
-        "Built Razorpay payments for mobile and web with Django APIs",
-        "Improved Redux flow and reduced navigation bugs by 25%",
-        "Boosted deep-link success to 95%+ and improved product loading by 20%",
-        "Fixed iOS layout and lifecycle bugs, cutting issues by 40%",
+        "Engineered end-to-end Razorpay checkout and one-time claim-token guest auto-login across mobile, web, and Django",
+        "Cut React Native feed re-renders by 30%, redundant API calls by 35%, and production crash rates by 20%",
+        "Replaced legacy vision tagging with Gemini + FashionSigLIP vector classification and Top-CTR feed ranking",
+        "Shipped server-driven homepage widgets, size-matched PDP upsell sheets, and a live React vote-batch admin dashboard",
       ],
-      category: "Mobile Apps",
+      category: "Commerce & Social",
     },
     {
-      title: "PoppyGrid",
-      image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/8c/0c/f38c0c96-14f9-335d-251f-b18602cdabeb/Placeholder.mill/400x400bb-75.webp",
-      links: [
-        { label: "iOS", url: "https://apps.apple.com/in/app/poppygrid/id6755103014" },
-        { label: "Android", url: "https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.prod" },
-      ],
-      description: "Built a social media app with React Native, Firebase, and real-time chat.",
-      points: [
-        "Added Google Auth, Firebase Auth, push notifications, and analytics",
-        "Built real-time chat with image editing and file uploads",
-        "Upgraded Expo SDK across iOS and Android",
-        "Shipped the app to both App Store and Play Store",
-      ],
-      category: "Mobile Apps",
-    },
-    {
-      title: "PoppyGrid Business",
-      image: "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9c/e8/5a/9ce85a15-f471-63ae-4105-433bb563d941/Placeholder.mill/400x400bb-75.webp",
-      links: [
-        { label: "iOS", url: "https://apps.apple.com/in/app/poppygrid-business/id6761496583" },
-        { label: "Android", url: "https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.biz" },
-      ],
-      description: "Built the business app for messaging, media handling, and customer workflows.",
-      points: [
-        "Added Google Auth, Firebase Auth, push notifications, and analytics",
-        "Built chat, image editing, and file upload flows",
-        "Helped launch the app on App Store and Play Store",
-      ],
-      category: "Mobile Apps",
-    },
-    {
-      title: "Oaysis Social Media",
+      title: "Oaysis",
       image: oaysis,
       links: [
         { label: "Website", url: "https://www.oaysis.com/" },
-        { label: "Upwork Project", url: "https://www.upwork.com/freelancers/~010bd78117629f4623?p=2023040514272751616" },
+        {
+          label: "Upwork Verified (5.0/5)",
+          url: "https://www.upwork.com/freelancers/~010bd78117629f4623?p=2023040514272751616",
+        },
       ],
-      description: "Built an Instagram-style social media experience with stories and media tools.",
+      description:
+        "US consumer social contract on Upwork — brought in to rescue and ship an Instagram-style Stories module.",
       points: [
-        "Added image capture, editing, filters, and uploads",
-        "Finished a complex feature others could not complete",
-        "Earned a 5.0/5.0 Upwork rating and strong client feedback",
+        "Built camera capture, real-time filter rendering, gesture editing, and resilient media upload pipelines in React Native",
+        "Delivered a stalled production release where prior contractors failed, earning a 5.0/5.0 verified client review",
       ],
-      category: "Mobile Apps",
+      category: "Commerce & Social",
+    },
+    {
+      title: "PoppyGrid & PoppyGrid Business",
+      image:
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/8c/0c/f38c0c96-14f9-335d-251f-b18602cdabeb/Placeholder.mill/400x400bb-75.webp",
+      links: [
+        {
+          label: "Consumer App (Play Store)",
+          url: "https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.prod",
+        },
+        {
+          label: "Business App (Play Store)",
+          url: "https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.biz",
+        },
+      ],
+      description:
+        "Paired consumer and merchant React Native (Expo) suite for real-time messaging and business workflows.",
+      points: [
+        "Architected bidirectional WebSocket chat with client-side image compression and multi-file upload flows",
+        "Integrated OAuth, Firebase Auth, targeted FCM push routing, and Google Play release pipelines across both apps",
+      ],
+      category: "Commerce & Social",
+    },
+    {
+      title: "This or That",
+      image:
+        "https://play-lh.googleusercontent.com/tcC8Dd40wm4zhxMA4U2iH1XnUieu6Rt8lCG6EJAJPQ-B_SxLJAs296YaUP1kVfm9uIk=w480-h960-rw",
+      links: [
+        {
+          label: "Google Play (10K+)",
+          url: "https://play.google.com/store/apps/details?id=com.lazytrunk.thisorthat",
+        },
+      ],
+      description:
+        "Cross-platform social party game built with React Native and Firebase.",
+      points: [
+        "Engineered offline-first deck caching with background Firebase sync and In-App Purchases",
+        "Scaled past 10,000+ organic Google Play installs with +25% D7 retention",
+      ],
+      category: "Multiplayer Games",
     },
     {
       title: "Codewords: Online Multiplayer",
-      image: "https://play-lh.googleusercontent.com/U-VbrEXlvrDzqP1jjOHlNuCj0JS_Gnhhf09IHIRzi2y9Sw-maeex_HSb60ytYhTrnKEh=w480-h960-rw",
+      image:
+        "https://play-lh.googleusercontent.com/U-VbrEXlvrDzqP1jjOHlNuCj0JS_Gnhhf09IHIRzi2y9Sw-maeex_HSb60ytYhTrnKEh=w480-h960-rw",
       links: [
-        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.lazytrunk.codenames.secretagent.codewords" },
+        {
+          label: "Google Play (5K+)",
+          url: "https://play.google.com/store/apps/details?id=com.lazytrunk.codenames.secretagent.codewords",
+        },
       ],
-      description: "Built a real-time multiplayer spy game inspired by Codenames.",
+      description:
+        "Real-time multiplayer word-deduction game synchronized over Firebase Realtime Database.",
       points: [
-        "Built iOS and Android game flows with React Native",
-        "Used Firebase Realtime Database and analytics",
-        "Published on Google Play with 5K+ downloads",
+        "Built low-latency room matchmaking, turn timers, and live board state sync in React Native",
+        "Shipped on Google Play with 5,000+ installs and crash-free multiplayer sessions",
       ],
-      category: "Mobile Apps",
+      category: "Multiplayer Games",
     },
-    {
-      title: "This or That: Questions Game",
-      image: "https://play-lh.googleusercontent.com/tcC8Dd40wm4zhxMA4U2iH1XnUieu6Rt8lCG6EJAJPQ-B_SxLJAs296YaUP1kVfm9uIk=w480-h960-rw",
-      links: [
-        { label: "Google Play", url: "https://play.google.com/store/apps/details?id=com.lazytrunk.thisorthat" },
-      ],
-      description: "Built a fun question card game for mobile users.",
-      points: [
-        "Designed game screens and card layouts in React Native",
-        "Built offline and online question sync",
-        "Added Firebase analytics and in-app purchases",
-        "Shipped the app with 10K+ downloads",
-      ],
-      category: "Mobile Apps",
-    },
-    {
-      title: "Ximkart Backend",
-      image: backend,
-      links: [
-        { label: "Website", url: "https://www.ximkart.com/" },
-      ],
-      description: "Built Spring Boot Backend for E-Way Bill and core backend APIs.",
-      points: [
-        "Worked on Java 17, Spring Boot, and PostgreSQL DataBase",
-        "Refactored credit note, debit note, and E-Way Bill APIs",
-        "Removed duplicate logic with Java generics",
-        "Integrated government APIs with JWT-secured endpoints",
-      ],
-      category: "Backend",
-    },
-    {
-      title: "Adarth Backend",
-      image: adarth,
-      description: "Built a fast backend for ad campaigns, reports, and analytics.",
-      points: [
-        "Built Backend with NestJS and MongoDB",
-        "Cut report generation time by 50%",
-        "Deployed with Docker, AWS EC2, and NGINX",
-      ],
-      category: "Backend",
-    }
   ];
 
   const filteredProjects =
@@ -163,24 +143,24 @@ const ProjectsSection = () => {
   return (
     <SectionWrapper id="projects" className="projects-section">
       <div className="section-header">
-        <h2 className="section-title">Selected Work</h2>
+        <h2 className="section-title">Live Shipped Work</h2>
         <p className="section-subtitle">
-          A selection of mobile and backend applications built with React Native, Django, Spring Boot, and Node.js.
+          Production apps and full-stack systems currently live in the App Store, Google Play, and on the web.
         </p>
       </div>
 
       <div className="metrics-grid">
         <div className="metric-card">
-          <div className="metric-value">2+</div>
-          <div className="metric-label">Years Professional</div>
+          <div className="metric-value">2.5+</div>
+          <div className="metric-label">Years Shipping</div>
         </div>
         <div className="metric-card">
           <div className="metric-value">15K+</div>
-          <div className="metric-label">App Downloads</div>
+          <div className="metric-label">Play Store Installs</div>
         </div>
         <div className="metric-card">
-          <div className="metric-value">8</div>
-          <div className="metric-label">Production Shipped</div>
+          <div className="metric-value">5.0 / 5</div>
+          <div className="metric-label">Upwork Verified</div>
         </div>
       </div>
 
@@ -188,7 +168,7 @@ const ProjectsSection = () => {
         {categories.map((category) => (
           <button
             key={category.id}
-            id={`project-category-btn-${category.name.toLowerCase().replace(" ", "-")}`}
+            id={`project-category-btn-${category.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
             onClick={() => handleCategoryClick(category.name)}
             className={`category-button ${selectedCategory === category.name ? "active" : ""} ${animate ? "scale-up" : ""}`}
           >

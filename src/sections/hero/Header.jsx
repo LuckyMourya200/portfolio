@@ -14,9 +14,9 @@ const Header = () => {
       <div className="hero-container">
         <div className="hero-content">
           <h1 className="hero-title">Lucky Mourya</h1>
-          <h2 className="hero-subtitle">Mobile & Full-Stack Developer</h2>
+          <h2 className="hero-subtitle">Full-Stack &amp; Mobile Software Engineer</h2>
           <p className="hero-description">
-            I build and ship production mobile applications and backend systems using React Native, Spring Boot, and Node.js.
+            I ship production React Native apps, React web storefronts, and Django, NestJS, and Spring Boot backends — from payment checkouts and AI product pipelines to App Store and Play Store releases.
           </p>
           <a
             id="header-btn-connect"
@@ -24,7 +24,7 @@ const Header = () => {
             onClick={handleConnectClick}
             className="btn-primary"
           >
-            Let&apos;s Connect
+            Get in Touch
           </a>
         </div>
         <div className="hero-visual">

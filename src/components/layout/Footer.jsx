@@ -11,7 +11,7 @@ const Footer = () => {
     }
   };
 
-  const links = ["Home", "About", "Experience", "Projects", "Contact me"];
+  const links = ["Home", "Projects", "Experience", "About", "Contact me"];
 
   return (
     <footer className="footer-root">
@@ -22,7 +22,7 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-name">Lucky Mourya</span>
             <p className="footer-tagline">
-              Full Stack Developer · React Native · Cloud &amp; DevOps
+              Full-Stack &amp; Mobile Engineer · React Native · Django · NestJS · AWS
             </p>
           </div>
 
@@ -68,7 +68,7 @@ const Footer = () => {
             © {new Date().getFullYear()} Lucky Mourya. All rights reserved.
           </span>
           <span className="footer-made">
-            Built with <span className="footer-heart">♥</span> &amp; React
+            Indore, India · Available Worldwide
           </span>
         </div>
       </div>

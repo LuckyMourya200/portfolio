@@ -368,10 +368,6 @@
   color: var(--text-secondary);
 }
 
-.footer-heart {
-  color: var(--text-primary);
-}
-
 /* Responsive Overrides */
 @media (max-width: 768px) {
   .metrics-grid {

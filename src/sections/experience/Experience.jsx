@@ -5,30 +5,48 @@ import "./experience.css";
 
 const experiences = [
   {
-    duration: "June 2025 — Present",
-    role: "Mobile App Developer",
-    company: "Slayd Tech",
+    duration: "Jun 2025 — Present",
+    role: "Software Engineer — Full-Stack & Mobile",
+    company: "Slayd Tech · Remote",
     description: [
-      "Optimized React Native performance to cut re-renders by 30%, API calls by 35%, and crashes by 20%.",
-      "Integrated end-to-end Razorpay payment systems and boosted product page load speeds by 20%.",
+      "Cut React Native feed re-renders by 30%, redundant API calls by 35%, and production crashes by 20% across iOS and Android.",
+      "Built end-to-end Razorpay checkout and one-time claim-token guest auto-login across React Native, React web, and Django REST.",
+      "Shipped Gemini LLM + FashionSigLIP vector product classification, Top-CTR feed ranking, and server-driven PDP upsell flows with PostHog & Meta Pixel analytics.",
     ],
   },
   {
     duration: "Sep 2024 — May 2025",
-    role: "Full Stack Developer Intern",
-    company: "Acumensa Technologies",
+    role: "Full-Stack & Backend Engineer",
+    company: "Acumensa Technologies · Remote",
     description: [
-      "Developed and deployed microservices using Docker and AWS EC2 with NGINX, establishing a reproducible CI/CD pipeline.",
-      "Optimized complex MongoDB Aggregation Pipelines, reducing campaign report generation times by 50%.",
+      "Deployed containerized Node.js/NestJS and Java services on AWS EC2 & S3 behind NGINX with automated Docker CI/CD pipelines.",
+      "Redesigned MongoDB aggregation pipelines to cut campaign analytics latency by 50%, and refactored Java 17 Spring Boot + PostgreSQL APIs to reduce duplicate domain logic by 60%.",
     ],
   },
   {
     duration: "May 2024 — Sep 2024",
-    role: "React Native Developer Intern",
-    company: "Lazy Trunk",
+    role: "React Native Engineer",
+    company: "Lazy Trunk · Remote",
     description: [
-      "Developed cross-platform React Native games, boosting user retention by 25% via Firebase integration.",
-      "Successfully published 'Codewords' & 'This or That' to Play Store, exceeding 15K+ total downloads.",
+      "Engineered real-time Firebase multiplayer state sync, offline caching, and In-App Purchases for two published titles ('This or That' & 'Codewords'), reaching 15,000+ Google Play installs.",
+    ],
+  },
+  {
+    duration: "Mar 2026 · Verified Credentials",
+    role: "Claude Code in Action & Claude 101",
+    company: "Anthropic",
+    description: [
+      "Verified production AI-assisted engineering certifications issued by Anthropic.",
+    ],
+    links: [
+      {
+        label: "Verify: Claude Code in Action",
+        url: "https://verify.skilljar.com/c/qt5kzngojiw3",
+      },
+      {
+        label: "Verify: Claude 101",
+        url: "https://verify.skilljar.com/c/o7zntg6cbciq",
+      },
     ],
   },
 ];
@@ -74,6 +92,21 @@ const TimelineItem = ({ exp, index }) => {
             <li key={idx}>{point}</li>
           ))}
         </ul>
+        {exp.links && exp.links.length > 0 && (
+          <div className="project-links" style={{ marginTop: "var(--space-3)" }}>
+            {exp.links.map((lnk) => (
+              <a
+                key={lnk.label}
+                href={lnk.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                {lnk.label}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -85,6 +118,12 @@ TimelineItem.propTypes = {
     role: PropTypes.string.isRequired,
     company: PropTypes.string.isRequired,
     description: PropTypes.arrayOf(PropTypes.string).isRequired,
+    links: PropTypes.arrayOf(
+      PropTypes.shape({
+        label: PropTypes.string.isRequired,
+        url: PropTypes.string.isRequired,
+      })
+    ),
   }).isRequired,
   index: PropTypes.number.isRequired,
 };
@@ -93,7 +132,7 @@ const Experience = () => {
   return (
     <SectionWrapper id="experience" className="exp-section">
       <div className="exp-header">
-        <span className="exp-label">Professional Journey</span>
+        <span className="exp-label">Career &amp; Credentials</span>
         <h2 className="exp-title">Experience</h2>
       </div>
 
