@@ -2,6 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./footersection.css";
 import oaysis from "../../assets/projects/oaysis.webp";
+import slaydImg from "../../assets/projects/slayd.webp";
+import poppygridImg from "../../assets/projects/poppygrid.webp";
+import thisOrThatImg from "../../assets/projects/this-or-that.webp";
+import codewordsImg from "../../assets/projects/codewords.webp";
 import { track } from "@vercel/analytics/react";
 
 const ProjectsSection = () => {
@@ -26,8 +30,7 @@ const ProjectsSection = () => {
   const projects = [
     {
       title: "Slayd",
-      image:
-        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/78/6b/a5786be3-d653-c35b-c35d-d0e1f6bc29c1/Placeholder.mill/400x400bb-75.webp",
+      image: slaydImg,
       links: [
         { label: "Web App", url: "https://slayd.in/" },
         {
@@ -69,8 +72,7 @@ const ProjectsSection = () => {
     },
     {
       title: "PoppyGrid & PoppyGrid Business",
-      image:
-        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/8c/0c/f38c0c96-14f9-335d-251f-b18602cdabeb/Placeholder.mill/400x400bb-75.webp",
+      image: poppygridImg,
       links: [
         {
           label: "Consumer App (Play Store)",
@@ -91,8 +93,7 @@ const ProjectsSection = () => {
     },
     {
       title: "This or That",
-      image:
-        "https://play-lh.googleusercontent.com/tcC8Dd40wm4zhxMA4U2iH1XnUieu6Rt8lCG6EJAJPQ-B_SxLJAs296YaUP1kVfm9uIk=w480-h960-rw",
+      image: thisOrThatImg,
       links: [
         {
           label: "Google Play (10K+)",
@@ -109,8 +110,7 @@ const ProjectsSection = () => {
     },
     {
       title: "Codewords: Online Multiplayer",
-      image:
-        "https://play-lh.googleusercontent.com/U-VbrEXlvrDzqP1jjOHlNuCj0JS_Gnhhf09IHIRzi2y9Sw-maeex_HSb60ytYhTrnKEh=w480-h960-rw",
+      image: codewordsImg,
       links: [
         {
           label: "Google Play (5K+)",

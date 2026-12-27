@@ -40,7 +40,7 @@ portfolio/
 ├── src/
 │   ├── assets/
 │   │   ├── images/             # Profile & general imagery (profile.webp)
-│   │   └── projects/           # Project screenshots (adarth.webp, backend.webp, oaysis.webp)
+│   │   └── projects/           # Local bundled WebP assets (slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp)
 │   ├── components/
 │   │   ├── common/             # Reusable UI widgets & standalone controls
 │   │   │   ├── Navbar.jsx
@@ -168,7 +168,7 @@ App
 All static media assets live in `src/assets/`:
 
 - **`src/assets/images/`**: General site images (e.g., `profile.webp`).
-- **`src/assets/projects/`**: Project thumbnails and screenshots (`adarth.webp`, `backend.webp`, `oaysis.webp`).
+- **`src/assets/projects/`**: Local bundled project thumbnails (`slayd.webp`, `oaysis.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`).
 - **`public/`**: Favicons, `manifest.json`, `robots.txt`, `sitemap.xml`, and open-graph metadata (`profile-og.webp`).
 
 ---

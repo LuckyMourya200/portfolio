@@ -40,7 +40,7 @@ portfolio/
 ├── src/
 │   ├── assets/
 │   │   ├── images/             # Profile & general imagery (profile.webp)
-│   │   └── projects/           # Project screenshots (adarth.webp, backend.webp, oaysis.webp)
+│   │   └── projects/           # Local bundled WebP assets (slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp)
 │   ├── components/
 │   │   ├── common/             # Reusable UI widgets & standalone controls
 │   │   │   ├── Navbar.jsx
@@ -168,7 +168,7 @@ App
 All static media assets live in `src/assets/`:
 
 - **`src/assets/images/`**: General site images (e.g., `profile.webp`).
-- **`src/assets/projects/`**: Project thumbnails and screenshots (`adarth.webp`, `backend.webp`, `oaysis.webp`).
+- **`src/assets/projects/`**: Local bundled project thumbnails (`slayd.webp`, `oaysis.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`).
 - **`public/`**: Favicons, `manifest.json`, `robots.txt`, `sitemap.xml`, and open-graph metadata (`profile-og.webp`).
 
 ---
@@ -314,5 +314,12 @@ The build runs perfectly and the design achieves a premium, Apple-inspired aesth
 ## 22. Content & Live-Links Overhaul (2026-12-26)
 
 - **Strict Live-Links Only**: Removed `Ximkart Backend`, `Adarth Backend`, and dead PoppyGrid iOS links so every link on `developerlucky.in` resolves to a live App Store, Google Play, or production web destination (`Slayd`, `Oaysis`, `PoppyGrid & PoppyGrid Business [Android]`, `This or That`, `Codewords`).
-- **Local Resume Delivery**: Replaced the outdated Google Drive link in `Navbar.jsx` with `/Lucky_Mourya_Resume.pdf` (served from `public/Lucky_Mourya_Resume.pdf` and auto-synced by `/Users/lucky/Desktop/my/resume_engine/generate_resume.mjs --base`).
+- **Local Resume Delivery**: Replaced the outdated Google Drive link in `Navbar.jsx` with `/Lucky_Mourya_Resume.pdf` (served from `public/Lucky_Mourya_Resume.pdf` and auto-synced by `/Users/lucky/Desktop/sandbox/resume_engine/generate_resume.mjs --base`).
 - **Senior Copy & Verified Credentials**: Upgraded Hero, Projects, Experience, and Stack copy to concise, factual senior engineering proof and added verified Anthropic certifications (`Claude Code in Action` & `Claude 101`).
+
+## 23. Performance, Conversion & Asset Cleanup (2026-12-27)
+
+- **Local Asset Bundling & Favicon Diet**: Converted all 4 external project thumbnails to local `src/assets/projects/*.webp` (`slayd.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`) and resized `public/icon.png` from 1.15 MB (`1454x1454`) to 9 KB (`192x192`), adding `apple-touch-icon.png` (`180x180`) and `favicon-32x32.png`.
+- **Dead File Removal**: Removed unimported `adarth.webp`, `backend.webp`, `AboutMeComponent.jsx`, and `FootersectionScreeen.jsx`.
+- **SEO & Render Performance**: Removed unused Google Fonts `Poppins` `<link>` tags from `index.html`, aligned `theme-color` to `#ff6b00` (`tokens.css` & `manifest.json`), fixed JSON-LD `sameAs` (removed `mailto:`), updated descriptions to `2.5+ years`, updated `sitemap.xml` `lastmod` to `2026-12-27`, and bumped ESLint React version to `19.0`.
+- **Conversion Upgrades**: Added availability badge and dual Hero CTAs (`Book a 15-Min Call` + `Email Direct`), verified Upwork 5.0/5.0 client rescue proof bar below metrics, live store links in Experience timeline, and engagement-mode pills + one-click copy email + WhatsApp action in Contact.

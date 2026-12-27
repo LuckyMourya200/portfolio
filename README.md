@@ -1,70 +1,42 @@
-# Lucky Portfolio 🚀
+# Lucky Mourya — Portfolio (`developerlucky.in`)
 
-A premium, modern developer portfolio website built using **React 19**, **Vite**, and **Framer Motion**. Designed with a focus on high-performance rendering, responsive layout, and rich visual aesthetics.
+Personal portfolio for **Lucky Mourya** (Full-Stack & Mobile Software Engineer), built with **React 19** and **Vite 8**, styled with tokenized Vanilla CSS, and tracked via `@vercel/analytics`.
 
----
+## Features
 
-## 🎨 Design System & UI/UX Features
+- **Design System**: Tokenized light Apple-inspired layout (`src/styles/tokens.css`, `src/styles/global.css`) using system SF/Inter typography, spring cubic-bezier transitions, `:focus-visible` states, and `prefers-reduced-motion` support.
+- **Zero External Thumbnail Hotlinks**: All project visuals (`slayd.webp`, `oaysis.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`) are bundled locally under `src/assets/projects/`.
+- **Conversion-Focused**: Availability badge, dual Hero CTAs (`Book a 15-Min Call` + `Email Direct`), verified Upwork 5.0/5.0 client rescue proof bar, engagement-mode pills, one-click email copy, WhatsApp CTA, and auto-synced local resume (`/Lucky_Mourya_Resume.pdf`).
+- **SEO & Analytics**: Structured JSON-LD `Person` schema, Open Graph / Twitter cards, `manifest.json`, `sitemap.xml`, `robots.txt`, and Vercel Analytics event tracking.
 
-- **Rich Aesthetics**: Premium dark-themed user interface utilizing backdrop filters and glassmorphic card overlays.
-- **Dynamic Color Palettes**: Engineered using local CSS variables with HSL color values to support easy opacity adjustments and interactive glow highlights.
-- **Micro-Animations**: Smooth, responsive transitions and page animations powered by `framer-motion`.
-- **Custom Typography**: Sleek font layout utilizing modern Google Fonts (`Outfit` / `Inter`).
-- **Responsive Layout**: Designed mobile-first, adapting seamlessly from small screens to high-definition monitors.
-- **SEO & Accessibility**: Configured with semantic HTML5 elements, sequential heading layout, and descriptive `aria-label` tags for interactive elements.
-
----
-
-## 📂 Codebase Overview
+## Project Structure
 
 ```text
-├── .agents/               # Antigravity agent configuration and coding standards
-├── .code-review-graph/    # Local codebase knowledge graph index
-├── src/
-│   ├── assets/            # High-performance media assets (WebP images, SVG icons)
-│   ├── components/        # Reusable UI layout elements and sections
-│   ├── index.css          # Design system root tokens and global styling
-│   ├── main.jsx           # Client-side React entry point
-│   └── App.jsx            # Core layout wrapper
-├── eslint.config.js       # Strict code quality and formatting rules
-├── index.html             # Main HTML entry containing SEO meta tags
-└── vite.config.js         # Client compilation configuration
+src/
+├── assets/
+│   ├── images/          # profile.webp
+│   └── projects/        # slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp
+├── components/
+│   ├── common/          # Navbar, ScheduleButton, SocialMediaIcons, WhatsAppButton
+│   └── layout/          # SectionWrapper, Footer
+├── sections/
+│   ├── about/           # AboutSection
+│   ├── contact/         # ContactUsSection
+│   ├── experience/      # Experience
+│   ├── hero/            # Home, Header
+│   └── projects/        # ProjectsSection
+├── styles/              # tokens.css, global.css
+├── App.jsx
+└── main.jsx
 ```
 
----
-
-## 💻 Getting Started
-
-### 1. Installation
-
-To install the required project dependencies, run:
+## Scripts
 
 ```bash
-npm install
+npm run dev           # Local Vite dev server
+npm run styles:check  # Check for unused CSS class names
+npm run lint          # Run ESLint (React 19 flat config)
+npm run build         # Compile production bundle to dist/
 ```
 
-### 2. Development Server
-
-To launch the Vite hot-reloading development server locally:
-
-```bash
-npm run dev
-```
-
-### 3. Static Code Analysis
-
-To run ESLint and inspect the code for syntax or styling errors:
-
-```bash
-npm run lint
-```
-
-### 4. Compile Production Build
-
-To build and optimize static assets for production:
-
-```bash
-npm run build
-```
-
-The resulting build directory will be exported to `/dist`.
+Resume PDF (`public/Lucky_Mourya_Resume.pdf`) is auto-synced from `/Users/lucky/Desktop/sandbox/resume_engine/generate_resume.mjs --base`.

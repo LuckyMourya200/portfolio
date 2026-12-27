@@ -33,8 +33,8 @@ const Header = () => {
               src={profileImage}
               alt="Profile of Lucky Mourya"
               className="profile-image"
-              width="800"
-              height="696"
+              width="400"
+              height="400"
               fetchPriority="high"
               decoding="async"
             />

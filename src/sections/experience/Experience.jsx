@@ -13,6 +13,17 @@ const experiences = [
       "Built end-to-end Razorpay checkout and one-time claim-token guest auto-login across React Native, React web, and Django REST.",
       "Shipped Gemini LLM + FashionSigLIP vector product classification, Top-CTR feed ranking, and server-driven PDP upsell flows with PostHog & Meta Pixel analytics.",
     ],
+    links: [
+      { label: "slayd.in", url: "https://slayd.in/" },
+      {
+        label: "iOS App Store",
+        url: "https://apps.apple.com/in/app/slayd-app/id6749233916",
+      },
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=com.slayd.tech&hl=en_IN",
+      },
+    ],
   },
   {
     duration: "Sep 2024 — May 2025",
@@ -29,6 +40,16 @@ const experiences = [
     company: "Lazy Trunk · Remote",
     description: [
       "Engineered real-time Firebase multiplayer state sync, offline caching, and In-App Purchases for two published titles ('This or That' & 'Codewords'), reaching 15,000+ Google Play installs.",
+    ],
+    links: [
+      {
+        label: "This or That (Play Store)",
+        url: "https://play.google.com/store/apps/details?id=com.lazytrunk.thisorthat",
+      },
+      {
+        label: "Codewords (Play Store)",
+        url: "https://play.google.com/store/apps/details?id=com.lazytrunk.codenames.secretagent.codewords",
+      },
     ],
   },
   {
