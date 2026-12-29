@@ -20,7 +20,7 @@ const Header = () => {
           </p>
           <a
             id="header-btn-connect"
-            href="mailto:hello@developerlucky.in"
+            href="mailto:luckymourya634@gmail.com"
             onClick={handleConnectClick}
             className="btn-primary"
           >

@@ -54,10 +54,10 @@ const Footer = () => {
             <SocialMediaIcons idPrefix="social-footer" />
             <a
               id="footer-email-link"
-              href="mailto:hello@developerlucky.in"
+              href="mailto:luckymourya634@gmail.com"
               className="footer-email"
             >
-              hello@developerlucky.in
+              luckymourya634@gmail.com
             </a>
           </div>
         </div>
