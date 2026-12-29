@@ -55,6 +55,11 @@ const ServiceCard = ({ icon, title, description, index }) => {
     const currentCard = cardRef.current;
     if (!currentCard) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      currentCard.classList.add("card-visible");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -102,7 +107,7 @@ const AboutSection = () => {
 
         <div className="about-cards-grid">
           {services.map((service, i) => (
-            <ServiceCard key={i} index={i} {...service} />
+            <ServiceCard key={service.title} index={i} {...service} />
           ))}
         </div>
       </div>

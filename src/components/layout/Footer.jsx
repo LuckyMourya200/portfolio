@@ -4,10 +4,16 @@ import SocialMediaIcons from "../common/SocialMediaIcons";
 const Footer = () => {
   const handleScroll = (e, section) => {
     e.preventDefault();
-    const sectionId = section.toLowerCase().replace(" ", "-");
+    const sectionId = section.toLowerCase().replace(/\s+/g, "-");
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      element.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
     }
   };
 
@@ -28,29 +34,31 @@ const Footer = () => {
 
           {/* Quick links */}
           <div className="footer-col">
-            <h4 className="footer-col-heading">Quick Links</h4>
-            <ul className="footer-nav">
-              {links.map((l) => {
-                const sectionId = l.toLowerCase().replace(" ", "-");
-                return (
-                  <li key={l}>
-                    <a
-                      href={`#${sectionId}`}
-                      id={`footer-link-${sectionId}`}
-                      className="footer-nav-link"
-                      onClick={(e) => handleScroll(e, l)}
-                    >
-                      {l}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
+            <h2 className="footer-col-heading">Quick Links</h2>
+            <nav aria-label="Footer navigation">
+              <ul className="footer-nav">
+                {links.map((l) => {
+                  const sectionId = l.toLowerCase().replace(/\s+/g, "-");
+                  return (
+                    <li key={l}>
+                      <a
+                        href={`#${sectionId}`}
+                        id={`footer-link-${sectionId}`}
+                        className="footer-nav-link"
+                        onClick={(e) => handleScroll(e, l)}
+                      >
+                        {l}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
           </div>
 
           {/* Connect */}
           <div className="footer-col">
-            <h4 className="footer-col-heading">Connect</h4>
+            <h2 className="footer-col-heading">Connect</h2>
             <SocialMediaIcons idPrefix="social-footer" />
             <a
               id="footer-email-link"

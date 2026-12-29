@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./footersection.css";
 import oaysis from "../../assets/projects/oaysis.webp";
@@ -8,26 +8,13 @@ import thisOrThatImg from "../../assets/projects/this-or-that.webp";
 import codewordsImg from "../../assets/projects/codewords.webp";
 import { track } from "@vercel/analytics/react";
 
-const ProjectsSection = () => {
-  const categories = useMemo(
-    () => [
-      { id: 1, name: "All" },
-      { id: 2, name: "Commerce & Social" },
-      { id: 3, name: "Multiplayer Games" },
-    ],
-    []
-  );
+const CATEGORIES = [
+  { id: 1, name: "All" },
+  { id: 2, name: "Commerce & Social" },
+  { id: 3, name: "Multiplayer Games" },
+];
 
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [animate, setAnimate] = useState(false);
-
-  useEffect(() => {
-    setAnimate(true);
-    const timer = setTimeout(() => setAnimate(false), 500);
-    return () => clearTimeout(timer);
-  }, [selectedCategory]);
-
-  const projects = [
+const PROJECTS = [
     {
       title: "Slayd",
       image: slaydImg,
@@ -124,13 +111,16 @@ const ProjectsSection = () => {
         "Shipped on Google Play with 5,000+ installs and crash-free multiplayer sessions",
       ],
       category: "Multiplayer Games",
-    },
-  ];
+  },
+];
+
+const ProjectsSection = () => {
+  const [selectedCategory, setSelectedCategory] = useState("All");
 
   const filteredProjects =
     selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === selectedCategory);
 
   const handleCategoryClick = (categoryName) => {
     setSelectedCategory(categoryName);
@@ -165,12 +155,14 @@ const ProjectsSection = () => {
       </div>
 
       <div className="categories-menu">
-        {categories.map((category) => (
+        {CATEGORIES.map((category) => (
           <button
             key={category.id}
+            type="button"
             id={`project-category-btn-${category.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
             onClick={() => handleCategoryClick(category.name)}
-            className={`category-button ${selectedCategory === category.name ? "active" : ""} ${animate ? "scale-up" : ""}`}
+            aria-pressed={selectedCategory === category.name}
+            className={`category-button ${selectedCategory === category.name ? "active" : ""}`}
           >
             {category.name}
           </button>

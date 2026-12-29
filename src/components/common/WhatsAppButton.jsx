@@ -2,7 +2,7 @@ import "./whatsapp.css";
 import { track } from "@vercel/analytics/react";
 
 const WhatsAppButton = () => {
-  const phoneNumber = "+919165309608";
+  const phoneNumber = "919165309608";
   const defaultMessage = "Hi Lucky! I saw your portfolio...";
 
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
@@ -25,11 +25,10 @@ const WhatsAppButton = () => {
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
-          x="0px"
-          y="0px"
           width="50"
           height="50"
           viewBox="0 0 48 48"
+          aria-hidden="true"
         >
           <path
             fill="#fff"

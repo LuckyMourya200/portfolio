@@ -8,7 +8,7 @@ This document establishes the code quality, formatting, naming conventions, and 
 
 1. **Component Structure**:
    - Every component should reside in its own folder or file within `src/components/` depending on size.
-   - Separate style sheets (if scoped) or keep all global variables and layout utilities inside `src/index.css`.
+   - Separate style sheets (if scoped) or keep all global variables and layout utilities inside `src/styles/tokens.css` and `src/styles/global.css`.
    - Helper functions, hooks, and context providers must be placed in `src/utils/`, `src/hooks/`, or `src/context/` respectively.
 
 2. **Asset Organization**:

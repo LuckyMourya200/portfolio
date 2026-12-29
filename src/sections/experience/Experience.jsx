@@ -79,6 +79,11 @@ const TimelineItem = ({ exp, index }) => {
     const el = ref.current;
     if (!el) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("exp-item--visible");
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -86,7 +91,7 @@ const TimelineItem = ({ exp, index }) => {
           observer.unobserve(el);
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.15 }
     );
 
     observer.observe(el);
@@ -159,7 +164,7 @@ const Experience = () => {
 
       <div className="exp-timeline">
         {experiences.map((exp, i) => (
-          <TimelineItem key={i} exp={exp} index={i} />
+          <TimelineItem key={`${exp.company}-${exp.role}`} exp={exp} index={i} />
         ))}
       </div>
     </SectionWrapper>

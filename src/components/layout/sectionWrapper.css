@@ -1,5 +1,6 @@
 .section-wrapper {
   padding: var(--space-24) var(--space-6);
+  scroll-margin-top: var(--space-16);
   width: 100%;
   display: flex;
   justify-content: center;

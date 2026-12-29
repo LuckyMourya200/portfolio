@@ -44,15 +44,17 @@ portfolio/
 │   ├── components/
 │   │   ├── common/             # Reusable UI widgets & standalone controls
 │   │   │   ├── Navbar.jsx
+│   │   │   ├── navbar.css
 │   │   │   ├── ScheduleButton.jsx
 │   │   │   ├── SocialMediaIcons.jsx
 │   │   │   ├── WhatsAppButton.jsx
 │   │   │   └── whatsapp.css
 │   │   └── layout/             # Layout wrappers & site footer
-│   │       └── Footer.jsx
+│   │       ├── Footer.jsx
+│   │       ├── SectionWrapper.jsx
+│   │       └── sectionWrapper.css
 │   ├── sections/               # Modular page sections
 │   │   ├── about/
-│   │   │   ├── AboutMeComponent.jsx
 │   │   │   ├── AboutSection.jsx
 │   │   │   └── aboutme.css
 │   │   ├── contact/
@@ -65,9 +67,11 @@ portfolio/
 │   │   │   ├── Home.css
 │   │   │   └── Home.jsx
 │   │   └── projects/
-│   │       ├── FootersectionScreeen.jsx
 │   │       ├── ProjectsSection.jsx
 │   │       └── footersection.css
+│   ├── styles/                 # Global design tokens & base styles
+│   │   ├── global.css
+│   │   └── tokens.css
 │   ├── App.jsx                 # Main entry component assembling page sections
 │   └── main.jsx                # DOM root initialization
 ├── eslint.config.js
@@ -81,63 +85,60 @@ portfolio/
 
 ### Core & Entry
 
-- **[`src/main.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/main.jsx)**
+- **`src/main.jsx`**
   - _Responsibility_: Renders `<App />` into the DOM root using React `StrictMode`.
-- **[`src/App.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/App.jsx)**
-  - _Responsibility_: Assembles page sections in vertical order (`Home`, `AboutMeComponent`, `Experience`, `FootersectionScreeen`, floating `WhatsAppButton`, and Vercel `Analytics`).
-  - _Dependencies_: `src/sections/hero/Home.jsx`, `src/sections/about/AboutMeComponent.jsx`, `src/sections/experience/Experience.jsx`, `src/sections/projects/FootersectionScreeen.jsx`, `src/components/common/WhatsAppButton.jsx`.
+- **`src/App.jsx`**
+  - _Responsibility_: Assembles page sections in vertical order (`Navbar`, `Home`, `ProjectsSection`, `Experience`, `AboutSection`, `ContactUsSection`, `Footer`, floating `WhatsAppButton`, and Vercel `Analytics`).
 
 ### Common Components (`src/components/common/`)
 
-- **[`src/components/common/Navbar.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/components/common/Navbar.jsx)**
-  - _Responsibility_: Renders top navigation menu items and smooth-scroll triggers + Resume download button.
-- **[`src/components/common/SocialMediaIcons.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/components/common/SocialMediaIcons.jsx)**
-  - _Responsibility_: Renders social link icons (LinkedIn, Upwork, GitHub, Twitter, Instagram). Supports custom prefix IDs for analytics tracking.
-- **[`src/components/common/ScheduleButton.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/components/common/ScheduleButton.jsx)**
-  - _Responsibility_: CTA button redirecting to Calendly meeting schedule URL.
-- **[`src/components/common/WhatsAppButton.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/components/common/WhatsAppButton.jsx)**
+- **`src/components/common/Navbar.jsx`**
+  - _Responsibility_: Renders sticky translucent top navigation menu items, mobile drawer, smooth-scroll triggers, and `/Lucky_Mourya_Resume.pdf` download button.
+- **`src/components/common/SocialMediaIcons.jsx`**
+  - _Responsibility_: Renders social link icons (LinkedIn, Upwork, GitHub, X/Twitter, Instagram). Supports custom prefix IDs for analytics tracking.
+- **`src/components/common/ScheduleButton.jsx`**
+  - _Responsibility_: CTA button redirecting to Calendly meeting schedule URL (`https://calendly.com/luckymourya9000/30min`).
+- **`src/components/common/WhatsAppButton.jsx`**
   - _Responsibility_: Floating WhatsApp CTA button pinned to bottom-right of viewport.
 
 ### Layout (`src/components/layout/`)
 
-- **[`src/components/layout/Footer.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/components/layout/Footer.jsx)**
-  - _Responsibility_: Page footer showing brand overview, navigation links, social icons, and copyright details.
+- **`src/components/layout/Footer.jsx`**
+  - _Responsibility_: Page footer showing brand overview, navigation links, social icons, contact email (`luckymourya634@gmail.com`), and copyright details.
+- **`src/components/layout/SectionWrapper.jsx`**
+  - _Responsibility_: Unified `1200px` max-width section container wrapper.
 
 ### Hero Section (`src/sections/hero/`)
 
-- **[`src/sections/hero/Home.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/hero/Home.jsx)**
-  - _Responsibility_: Top wrapper component combining `Navbar` and `Header`.
-- **[`src/sections/hero/Header.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/hero/Header.jsx)**
-  - _Responsibility_: Main hero banner presenting name, title, description, profile photo, social icons, and email CTA.
-- **[`src/sections/hero/Home.css`](file:///Users/luckymourya/Desktop/portfolio/src/sections/hero/Home.css)**
-  - _Responsibility_: Layout, typography, responsive media queries, and button styles for Hero and Navigation.
+- **`src/sections/hero/Home.jsx`**
+  - _Responsibility_: Top section wrapper rendering `Header`.
+- **`src/sections/hero/Header.jsx`**
+  - _Responsibility_: Main hero banner presenting name, title, description, profile photo, social icons, and email CTA (`luckymourya634@gmail.com`).
+- **`src/sections/hero/Home.css`**
+  - _Responsibility_: Layout, typography, responsive media queries, and button styles for Hero.
 
 ### About Section (`src/sections/about/`)
 
-- **[`src/sections/about/AboutMeComponent.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/about/AboutMeComponent.jsx)**
-  - _Responsibility_: Container section wrapper providing padding and width constraints for `AboutSection`.
-- **[`src/sections/about/AboutSection.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/about/AboutSection.jsx)**
-  - _Responsibility_: Renders bio text column alongside a 2x2 grid of service cards with intersection observer reveal animations.
-- **[`src/sections/about/aboutme.css`](file:///Users/luckymourya/Desktop/portfolio/src/sections/about/aboutme.css)**
+- **`src/sections/about/AboutSection.jsx`**
+  - _Responsibility_: Renders bio text column alongside a 2x2 grid of service cards with native `IntersectionObserver` reveal animations.
+- **`src/sections/about/aboutme.css`**
   - _Responsibility_: Grid styles, card hover effects, card reveal animations, and responsive rules for About section.
 
 ### Experience Section (`src/sections/experience/`)
 
-- **[`src/sections/experience/Experience.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/experience/Experience.jsx)**
-  - _Responsibility_: Interactive timeline presenting work history (Slayd Tech, Acumensa Technologies, Lazy Trunk). Uses `IntersectionObserver` to trigger timeline item animations.
-- **[`src/sections/experience/experience.css`](file:///Users/luckymourya/Desktop/portfolio/src/sections/experience/experience.css)**
+- **`src/sections/experience/Experience.jsx`**
+  - _Responsibility_: Interactive timeline presenting work history (Slayd Tech, Acumensa Technologies, Lazy Trunk) and verified Anthropic credentials.
+- **`src/sections/experience/experience.css`**
   - _Responsibility_: Timeline marker graphics, vertical line styling, and item entry transition rules.
 
 ### Projects & Contact Section (`src/sections/projects/` & `src/sections/contact/`)
 
-- **[`src/sections/projects/ProjectsSection.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/projects/ProjectsSection.jsx)**
-  - _Responsibility_: Portfolio project showcase with category filtering (All, Mobile Apps, Backend), metrics cards, project images, bullet points, and live links. Tracks project view events via Vercel Analytics.
-- **[`src/sections/projects/FootersectionScreeen.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/projects/FootersectionScreeen.jsx)**
-  - _Responsibility_: Bottom page section container composing `ProjectsSection`, `ContactUsSection`, and `Footer`.
-- **[`src/sections/projects/footersection.css`](file:///Users/luckymourya/Desktop/portfolio/src/sections/projects/footersection.css)**
+- **`src/sections/projects/ProjectsSection.jsx`**
+  - _Responsibility_: Portfolio project showcase with category filtering (`All`, `Commerce & Social`, `Multiplayer Games`), metrics cards, local WebP thumbnails, bullet points, and live store links. Tracks project view events via Vercel Analytics.
+- **`src/sections/projects/footersection.css`**
   - _Responsibility_: Card grid styles, category filter button styles, contact section layout, and footer styling.
-- **[`src/sections/contact/ContactUsSection.jsx`](file:///Users/luckymourya/Desktop/portfolio/src/sections/contact/ContactUsSection.jsx)**
-  - _Responsibility_: Contact section header inviting collaboration, embedding `ScheduleButton`.
+- **`src/sections/contact/ContactUsSection.jsx`**
+  - _Responsibility_: Contact section inviting collaboration and embedding `ScheduleButton`.
 
 ---
 
@@ -145,20 +146,26 @@ portfolio/
 
 ```
 App
-├── Home (sections/hero/Home)
-│   ├── Navbar (components/common/Navbar)
-│   └── Header (sections/hero/Header)
-│       └── SocialMediaIcons (components/common/SocialMediaIcons)
-├── AboutMeComponent (sections/about/AboutMeComponent)
-│   └── AboutSection (sections/about/AboutSection)
-├── Experience (sections/experience/Experience)
-├── FootersectionScreeen (sections/projects/FootersectionScreeen)
+├── header
+│   └── Navbar (components/common/Navbar)
+├── main
+│   ├── Home (sections/hero/Home)
+│   │   └── Header (sections/hero/Header)
+│   │       ├── SectionWrapper (components/layout/SectionWrapper)
+│   │       └── SocialMediaIcons (components/common/SocialMediaIcons)
 │   ├── ProjectsSection (sections/projects/ProjectsSection)
-│   ├── ContactUsSection (sections/contact/ContactUsSection)
-│   │   └── ScheduleButton (components/common/ScheduleButton)
-│   └── Footer (components/layout/Footer)
-│       └── SocialMediaIcons (components/common/SocialMediaIcons)
-└── WhatsAppButton (components/common/WhatsAppButton)
+│   │   └── SectionWrapper
+│   ├── Experience (sections/experience/Experience)
+│   │   └── SectionWrapper
+│   ├── AboutSection (sections/about/AboutSection)
+│   │   └── SectionWrapper
+│   └── ContactUsSection (sections/contact/ContactUsSection)
+│       ├── SectionWrapper
+│       └── ScheduleButton (components/common/ScheduleButton)
+├── Footer (components/layout/Footer)
+│   └── SocialMediaIcons (components/common/SocialMediaIcons)
+├── WhatsAppButton (components/common/WhatsAppButton)
+└── Analytics (@vercel/analytics/react)
 ```
 
 ---
@@ -175,11 +182,11 @@ All static media assets live in `src/assets/`:
 
 ## 7. Styling Architecture
 
-- Written in **Vanilla CSS** with scoped BEM-like class naming conventions (`about-heading-new`, `service-card-new`, `exp-timeline`, `projects-grid`).
+- Written in **Vanilla CSS** backed by design tokens (`src/styles/tokens.css`, `src/styles/global.css`) with scoped semantic class naming (`hero-section`, `projects-grid`, `exp-timeline`, `service-card`, `footer-root`).
 - Responsive breakpoints are maintained per section:
-  - Mobile: `max-width: 480px`
-  - Tablet: `max-width: 768px` / `481px - 768px`
-  - Desktop: `min-width: 769px` / `max-width: 1440px`
+  - Small mobile: `max-width: 600px`
+  - Mobile / tablet: `max-width: 768px`
+  - Tablet / laptop: `max-width: 992px`
 
 ---
 
@@ -262,11 +269,11 @@ The root layout in `App.jsx` cleanly composes:
 
 ## 15. Design System
 
-- **Typography**: A unified native font stack (`system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`) is defined in `styles/global.css`. Negative tracking (`-0.03em`) is used on display headers.
+- **Typography**: A unified native font stack (`system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif`) is defined in `styles/tokens.css` and applied in `styles/global.css`. Negative tracking (`-0.03em`) is used on display headers.
 - **Colors**: Defined in `styles/tokens.css` as semantic variables (`--bg-primary`, `--bg-surface`, `--text-primary`, `--text-secondary`, `--border-subtle`, `--accent-primary`).
-- **Spacing**: An 8px linear grid is mapped to variables (`--space-2` through `--space-24`).
-- **Radius**: Apple-style continuous corners (squircles) approximated via `--radius-sm`, `--radius-md`, `--radius-lg`.
-- **Shadows**: Soft, multi-layered diffusion shadows (`--shadow-card`, `--shadow-float`) replace harsh drop shadows.
+- **Spacing**: An 8px linear grid is mapped to variables (`--space-1` through `--space-32`).
+- **Radius**: Apple-style continuous corners (squircles) approximated via `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-full`.
+- **Shadows**: Soft, multi-layered diffusion shadows (`--shadow-card`, `--shadow-floating`) replace harsh drop shadows.
 - **Motion**: Critically damped spring physics are used for all transitions (`--transition-spring: 0.4s cubic-bezier(0.16, 1, 0.3, 1)`).
 
 ## 16. Component Responsibilities
@@ -313,13 +320,13 @@ The build runs perfectly and the design achieves a premium, Apple-inspired aesth
 
 ## 22. Content & Live-Links Overhaul (2026-12-26)
 
-- **Strict Live-Links Only**: Removed `Ximkart Backend`, `Adarth Backend`, and dead PoppyGrid iOS links so every link on `developerlucky.in` resolves to a live App Store, Google Play, or production web destination (`Slayd`, `Oaysis`, `PoppyGrid & PoppyGrid Business [Android]`, `This or That`, `Codewords`).
-- **Local Resume Delivery**: Replaced the outdated Google Drive link in `Navbar.jsx` with `/Lucky_Mourya_Resume.pdf` (served from `public/Lucky_Mourya_Resume.pdf` and auto-synced by `/Users/lucky/Desktop/sandbox/resume_engine/generate_resume.mjs --base`).
+- **Strict Live-Links Only**: Removed discontinued backend projects and inactive store links so every link on `developerlucky.in` resolves to a live App Store, Google Play, or production web destination (`Slayd`, `Oaysis`, `PoppyGrid & PoppyGrid Business [Android]`, `This or That`, `Codewords`).
+- **Local Resume Delivery**: Replaced the outdated external link in `Navbar.jsx` with `/Lucky_Mourya_Resume.pdf` (served from `public/Lucky_Mourya_Resume.pdf` and auto-synced by `/Users/lucky/Desktop/sandbox/resume_engine/generate_resume.mjs --base`).
 - **Senior Copy & Verified Credentials**: Upgraded Hero, Projects, Experience, and Stack copy to concise, factual senior engineering proof and added verified Anthropic certifications (`Claude Code in Action` & `Claude 101`).
 
 ## 23. Performance, Conversion & Asset Cleanup (2026-12-27)
 
 - **Local Asset Bundling & Favicon Diet**: Converted all 4 external project thumbnails to local `src/assets/projects/*.webp` (`slayd.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`) and resized `public/icon.png` from 1.15 MB (`1454x1454`) to 9 KB (`192x192`), adding `apple-touch-icon.png` (`180x180`) and `favicon-32x32.png`.
-- **Dead File Removal**: Removed unimported `adarth.webp`, `backend.webp`, `AboutMeComponent.jsx`, and `FootersectionScreeen.jsx`.
-- **SEO & Render Performance**: Removed unused Google Fonts `Poppins` `<link>` tags from `index.html`, aligned `theme-color` to `#ff6b00` (`tokens.css` & `manifest.json`), fixed JSON-LD `sameAs` (removed `mailto:`), updated descriptions to `2.5+ years`, updated `sitemap.xml` `lastmod` to `2026-12-27`, and bumped ESLint React version to `19.0`.
-- **Conversion Upgrades**: Added availability badge and dual Hero CTAs (`Book a 15-Min Call` + `Email Direct`), verified Upwork 5.0/5.0 client rescue proof bar below metrics, live store links in Experience timeline, and engagement-mode pills + one-click copy email + WhatsApp action in Contact.
+- **Dead File Removal**: Removed legacy unimported assets and deprecated wrapper components.
+- **SEO & Render Performance**: Removed unused Google Fonts `Poppins` `<link>` tags from `index.html`, aligned `theme-color` to `#ff6b00` (`tokens.css` & `manifest.json`), fixed JSON-LD `sameAs` (removed `mailto:`), updated descriptions to `2.5+ years`, updated `sitemap.xml` `lastmod`, and bumped ESLint React version to `19.0`.
+- **Email, A11y & Audit Alignment (2026-12-29)**: Standardized contact email across `index.html`, `Header.jsx`, `Footer.jsx`, and synced `public/Lucky_Mourya_Resume.pdf` to `luckymourya634@gmail.com`; added `<header>`/`<main>` landmarks, mobile drawer keyboard/focus/scroll-lock accessibility, WhatsApp `wa.me` format & z-index fixes, mobile grid/link overflow guards, Twitter card `name=` attributes, reduced-motion visibility/delay rules, and aligned `.agents/` rules, `README.md`, and `AGENTS.md` with live code.

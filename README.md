@@ -6,7 +6,7 @@ Personal portfolio for **Lucky Mourya** (Full-Stack & Mobile Software Engineer),
 
 - **Design System**: Tokenized light Apple-inspired layout (`src/styles/tokens.css`, `src/styles/global.css`) using system SF/Inter typography, spring cubic-bezier transitions, `:focus-visible` states, and `prefers-reduced-motion` support.
 - **Zero External Thumbnail Hotlinks**: All project visuals (`slayd.webp`, `oaysis.webp`, `poppygrid.webp`, `this-or-that.webp`, `codewords.webp`) are bundled locally under `src/assets/projects/`.
-- **Conversion-Focused**: Availability badge, dual Hero CTAs (`Book a 15-Min Call` + `Email Direct`), verified Upwork 5.0/5.0 client rescue proof bar, engagement-mode pills, one-click email copy, WhatsApp CTA, and auto-synced local resume (`/Lucky_Mourya_Resume.pdf`).
+- **Conversion-Focused**: Clean Hero email CTA (`luckymourya634@gmail.com`), Calendly booking CTA (`Schedule a Meeting`), live App Store & Google Play links, verified Upwork 5.0/5.0 proof, WhatsApp CTA, and auto-synced local resume (`/Lucky_Mourya_Resume.pdf`).
 - **SEO & Analytics**: Structured JSON-LD `Person` schema, Open Graph / Twitter cards, `manifest.json`, `sitemap.xml`, `robots.txt`, and Vercel Analytics event tracking.
 
 ## Project Structure

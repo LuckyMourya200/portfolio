@@ -10,6 +10,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 const SectionDivider = () => (
   <div
+    aria-hidden="true"
     style={{
       height: "1px",
       width: "100%",
@@ -22,16 +23,20 @@ const SectionDivider = () => (
 function App() {
   return (
     <div style={{ backgroundColor: "var(--bg-primary)" }}>
-      <Navbar />
-      <Home />
-      <SectionDivider />
-      <ProjectsSection />
-      <SectionDivider />
-      <Experience />
-      <SectionDivider />
-      <AboutSection />
-      <SectionDivider />
-      <ContactUsSection />
+      <header>
+        <Navbar />
+      </header>
+      <main>
+        <Home />
+        <SectionDivider />
+        <ProjectsSection />
+        <SectionDivider />
+        <Experience />
+        <SectionDivider />
+        <AboutSection />
+        <SectionDivider />
+        <ContactUsSection />
+      </main>
       <Footer />
       <WhatsAppButton />
       <Analytics />

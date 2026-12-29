@@ -136,3 +136,11 @@
     gap: var(--space-4);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-header,
+  .exp-item {
+    opacity: 1;
+    transform: none;
+  }
+}
