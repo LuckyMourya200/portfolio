@@ -44,6 +44,7 @@
 }
 
 .metric-value {
+  font-family: var(--font-family-display);
   font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   font-weight: 700;
   color: var(--text-primary);
@@ -227,6 +228,7 @@
   padding: var(--space-4) var(--space-8);
   background-color: var(--text-primary);
   color: var(--bg-primary);
+  font-family: var(--font-family-display);
   font-weight: 600;
   font-size: 1.1rem;
   border-radius: var(--radius-full);
@@ -293,6 +295,7 @@
 }
 
 .footer-name {
+  font-family: var(--font-family-display);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--text-primary);

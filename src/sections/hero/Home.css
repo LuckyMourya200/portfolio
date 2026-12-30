@@ -27,6 +27,7 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-2) 0;
+  font-family: var(--font-family-display);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -115,10 +116,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
   padding: var(--space-3) var(--space-6);
   background-color: var(--text-primary);
   color: var(--bg-primary);
+  font-family: var(--font-family-display);
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-full);
@@ -136,15 +137,6 @@
   transform: scale(0.97);
 }
 
-.hero-btn-arrow {
-  display: inline-block;
-  transition: transform var(--transition-spring);
-}
-
-.hero-btn-primary:hover .hero-btn-arrow {
-  transform: translateX(3px);
-}
-
 .hero-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -153,6 +145,7 @@
   background-color: var(--bg-primary);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
+  font-family: var(--font-family-display);
   font-size: 0.95rem;
   font-weight: 600;
   border-radius: var(--radius-full);

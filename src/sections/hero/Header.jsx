@@ -266,9 +266,6 @@ const Header = () => {
             className="hero-btn-primary"
           >
             View Projects
-            <span className="hero-btn-arrow" aria-hidden="true">
-              →
-            </span>
           </a>
           <a
             id="header-btn-contact"

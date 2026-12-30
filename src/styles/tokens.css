@@ -43,4 +43,5 @@
   --font-family-base:
     system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter",
     sans-serif;
+  --font-family-display: "Reddit Sans", var(--font-family-base);
 }
