@@ -1,7 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
-import "./styles/global.css";
-import "./styles/sections.css";
+import "./styles.css";
 import App from "./App.jsx";
 
 const rootEl = document.getElementById("root");

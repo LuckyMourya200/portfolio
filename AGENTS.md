@@ -41,11 +41,8 @@ portfolio/
 ├── src/
 │   ├── assets/
 │   │   └── projects/           # Local bundled WebP assets (slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp)
-│   ├── components/             # Shared UI & layout components (Footer, ScheduleButton, SectionWrapper, SocialMediaIcons, WhatsAppButton)
-│   ├── sections/               # Page sections (Header, ProjectsSection, Experience, AboutSection, ContactUsSection)
-│   ├── styles/                 # Design tokens, base/shared styles, and section styles (tokens.css, global.css, sections.css)
-│   ├── useReveal.js            # Shared IntersectionObserver scroll-reveal hook
-│   ├── App.jsx                 # Main entry component assembling page sections
+│   ├── App.jsx                 # Single-file portfolio UI (Header, Projects, Experience, About, Contact, Footer, WhatsApp, useReveal)
+│   ├── styles.css              # Single-file tokenized stylesheet (tokens, @font-face, base, layout, sections)
 │   ├── entry-server.jsx        # React 19 renderToString SSR entry for build-time prerendering
 │   └── main.jsx                # DOM root hydration (hydrateRoot with createRoot dev fallback)
 ├── eslint.config.js

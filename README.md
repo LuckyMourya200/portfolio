@@ -15,13 +15,10 @@ Personal portfolio for **Lucky Mourya** (Full-Stack & Mobile Software Engineer),
 src/
 ├── assets/
 │   └── projects/        # slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp
-├── components/          # Footer, ScheduleButton, SectionWrapper, SocialMediaIcons, WhatsAppButton
-├── sections/            # Header, ProjectsSection, Experience, AboutSection, ContactUsSection
-├── styles/              # tokens.css, global.css, sections.css
-├── useReveal.js         # Shared IntersectionObserver scroll-reveal hook
-├── App.jsx
-├── entry-server.jsx
-└── main.jsx
+├── App.jsx              # Complete portfolio UI (Hero, Projects, Experience, About, Contact, Footer, WhatsApp)
+├── styles.css           # Complete tokenized stylesheet (tokens, @font-face, base, layout, sections)
+├── entry-server.jsx     # SSR prerender entry
+└── main.jsx             # Client hydration entry
 ```
 
 ## Scripts
