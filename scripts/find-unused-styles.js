@@ -44,7 +44,8 @@ async function findUnusedStyles() {
     const styleContent = fs
       .readFileSync(styleFile, "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/@import\s+[^;]+;/g, "");
+      .replace(/@import\s+[^;]+;/g, "")
+      .replace(/url\([^)]*\)/g, "");
 
     // Extract class names from CSS (e.g. .my-class), skipping decimal numbers like .5rem
     const classRegex = /\.([a-zA-Z_-][a-zA-Z0-9_-]*)/g;

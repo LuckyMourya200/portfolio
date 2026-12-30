@@ -49,7 +49,16 @@ async function prerender() {
       /^(<link\s[^>]*rel="preload"[^>]*\/?>\s*)+/i,
       "",
     );
-    const finalHtml = template.replace(
+    const inlinedTemplate = template.replace(
+      /<link\s+rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
+      (tag, cssHref) => {
+        const cssPath = path.join(distDir, cssHref.replace(/^\//, ""));
+        if (!fs.existsSync(cssPath)) return tag;
+        const css = fs.readFileSync(cssPath, "utf8").trim();
+        return `<style>${css}</style>`;
+      },
+    );
+    const finalHtml = inlinedTemplate.replace(
       ROOT_PLACEHOLDER,
       () => `<div id="root">${cleanAppHtml}</div>`,
     );

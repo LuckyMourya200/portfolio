@@ -1,0 +1,30 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Lucky Mourya (Developer Lucky)",
+    "identifier": "developerlucky.in"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:developerlucky.in:content:llms",
+      "displayName": "Lucky Mourya Portfolio Summary (llms.txt)",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://developerlucky.in/llms.txt",
+      "representativeQueries": [
+        "Who is Lucky Mourya and what does he specialize in?",
+        "What live production apps has Lucky Mourya shipped?",
+        "How can I hire or contact Lucky Mourya?"
+      ]
+    },
+    {
+      "identifier": "urn:air:developerlucky.in:content:llms-full",
+      "displayName": "Lucky Mourya Complete Engineering Dossier (llms-full.txt)",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://developerlucky.in/llms-full.txt",
+      "representativeQueries": [
+        "Lucky Mourya career history, verified metrics, and technical stack",
+        "Lucky Mourya remote availability, notice period, and Anthropic certifications"
+      ]
+    }
+  ]
+}
