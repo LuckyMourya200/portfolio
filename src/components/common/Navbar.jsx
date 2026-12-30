@@ -3,7 +3,7 @@ import { track } from "@vercel/analytics/react";
 import "./navbar.css";
 
 const Navbar = ({
-  menuItems = ["Home", "Projects", "Experience", "About", "FAQ", "Contact me"],
+  menuItems = ["Home", "Projects", "Experience", "About", "Contact me"],
   buttonText = "Resume",
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);

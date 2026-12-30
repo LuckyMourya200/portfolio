@@ -19,14 +19,7 @@ const Footer = () => {
     }
   };
 
-  const links = [
-    "Home",
-    "Projects",
-    "Experience",
-    "About",
-    "FAQ",
-    "Contact me",
-  ];
+  const links = ["Home", "Projects", "Experience", "About", "Contact me"];
 
   return (
     <footer className="footer-root">

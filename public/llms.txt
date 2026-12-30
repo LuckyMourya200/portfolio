@@ -17,7 +17,6 @@
 - [Live Shipped Work](https://developerlucky.in/#projects): Five live production applications with verified performance metrics
 - [Career & Verified Credentials](https://developerlucky.in/#experience): Slayd Tech, Acumensa Technologies, Lazy Trunk, Anthropic certifications, and SVVV education
 - [Stack & Engineering Focus](https://developerlucky.in/#about): Four-pillar technical stack across Mobile, Frontend, Backend, and Data/Cloud/AI
-- [Frequently Asked Questions](https://developerlucky.in/#faq): Ten direct recruiter, founder, and AI-agent verification Q&As
 - [Contact & Scheduling](https://developerlucky.in/#contact-me): Calendly booking, email, and WhatsApp links
 - [One-Page Resume PDF](https://developerlucky.in/Lucky_Mourya_Resume.pdf): Up-to-date downloadable engineering resume
 - [Complete AI Knowledge Dossier (llms-full.txt)](https://developerlucky.in/llms-full.txt): Full structured technical background, case studies, metrics, and Q&As

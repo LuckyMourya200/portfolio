@@ -6,12 +6,10 @@ import SectionWrapper from "../../components/layout/SectionWrapper";
 const ContactUsSection = () => {
   return (
     <SectionWrapper id="contact-me" className="contact-section">
-      <h2 className="contact-title">Work With Me</h2>
+      <h2 className="contact-title">Let&apos;s Build Together</h2>
       <p className="contact-description">
-        Available for full-time remote engineering roles (1099/EOR or India
-        remote/relocation), fixed-milestone MVP sprints, and stalled React
-        Native or Expo rescues. Direct engineer-to-founder communication —
-        responds within 24 hours.
+        Seeking opportunities to build mobile applications and full-stack
+        systems.
       </p>
       <ScheduleButton />
       <div className="contact-direct-links">

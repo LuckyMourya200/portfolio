@@ -64,9 +64,6 @@ portfolio/
 │   │   ├── experience/
 │   │   │   ├── Experience.jsx
 │   │   │   └── experience.css
-│   │   ├── faq/
-│   │   │   ├── FaqSection.jsx
-│   │   │   └── faq.css
 │   │   ├── hero/
 │   │   │   ├── Header.jsx
 │   │   │   ├── Home.css
