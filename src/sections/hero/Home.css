@@ -1,9 +1,9 @@
 .hero-section {
-  padding-top: var(--space-32);
+  padding-top: var(--space-16);
   padding-bottom: var(--space-16);
   scroll-margin-top: 0;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 80px);
+  min-height: calc(100svh - 80px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,7 +156,7 @@
 
 @media (max-width: 768px) {
   .hero-section {
-    padding-top: var(--space-24);
+    padding-top: var(--space-12);
     padding-bottom: var(--space-12);
     min-height: auto;
   }

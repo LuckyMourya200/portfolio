@@ -6,18 +6,8 @@ const Navbar = ({
   menuItems = ["Home", "Projects", "Experience", "About", "Contact me"],
   buttonText = "Resume",
 }) => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuBtnRef = useRef(null);
-
-  useEffect(() => {
-    const handleScrollEvent = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    handleScrollEvent();
-    window.addEventListener("scroll", handleScrollEvent, { passive: true });
-    return () => window.removeEventListener("scroll", handleScrollEvent);
-  }, []);
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
@@ -71,10 +61,7 @@ const Navbar = ({
 
   return (
     <>
-      <nav
-        aria-label="Primary navigation"
-        className={`navbar-container ${isScrolled ? "scrolled" : ""}`}
-      >
+      <nav aria-label="Primary navigation" className="navbar-container">
         <div className="navbar-content">
           <button
             ref={menuBtnRef}

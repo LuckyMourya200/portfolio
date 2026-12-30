@@ -1,21 +1,9 @@
 .navbar-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
+  width: 100%;
   z-index: 100;
   padding: var(--space-4) var(--space-6);
-  transition: var(--transition-spring);
-  background: transparent;
-}
-
-.navbar-container.scrolled {
-  background: var(--bg-elevated);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--border-subtle);
-  padding: var(--space-3) var(--space-6);
-  box-shadow: var(--shadow-floating);
+  background: var(--bg-primary);
 }
 
 .navbar-content {
