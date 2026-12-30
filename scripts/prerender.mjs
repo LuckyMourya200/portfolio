@@ -61,30 +61,28 @@ async function prerender() {
     }
 
     const heroHref = extractHeroPreloadHref(appHtml);
-    if (!heroHref) {
-      throw new Error(
-        "Could not locate hashed hero profile WebP in rendered HTML.",
-      );
-    }
-    const diskAsset = path.join(distDir, heroHref.replace(/^\//, ""));
-    if (!fs.existsSync(diskAsset)) {
-      throw new Error(
-        `SSR/client asset hash mismatch: ${heroHref} missing in dist/.`,
-      );
+    let preloadTag = "";
+    if (heroHref) {
+      const diskAsset = path.join(distDir, heroHref.replace(/^\//, ""));
+      if (!fs.existsSync(diskAsset)) {
+        throw new Error(
+          `SSR/client asset hash mismatch: ${heroHref} missing in dist/.`,
+        );
+      }
+      preloadTag = `<link rel="preload" as="image" href="${heroHref}" type="image/webp" fetchpriority="high" />`;
     }
 
     const cleanAppHtml = appHtml.replace(
       /^(<link\s[^>]*rel="preload"[^>]*\/?>\s*)+/i,
       "",
     );
-    const preloadTag = `<link rel="preload" as="image" href="${heroHref}" type="image/webp" fetchpriority="high" />`;
     const finalHtml = template
       .replace(PRELOAD_MARKER, preloadTag)
       .replace(ROOT_PLACEHOLDER, `<div id="root">${cleanAppHtml}</div>`);
 
     fs.writeFileSync(indexPath, finalHtml, "utf8");
     console.log(
-      `[prerender] Wrote dist/index.html (${Buffer.byteLength(finalHtml, "utf8")} bytes, preload: ${heroHref})`,
+      `[prerender] Wrote dist/index.html (${Buffer.byteLength(finalHtml, "utf8")} bytes, preload: ${heroHref || "none"})`,
     );
   } finally {
     fs.rmSync(ssrDir, { recursive: true, force: true });
