@@ -1,3 +1,4 @@
+import { track } from "@vercel/analytics/react";
 import SocialMediaIcons from "../../components/common/SocialMediaIcons";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./Home.css";
@@ -232,6 +233,19 @@ const Header = () => {
 
   return (
     <SectionWrapper id="home" className="hero-section">
+      <div className="hero-top-bar">
+        <a
+          id="hero-link-resume"
+          href="/Lucky_Mourya_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track("Downloaded Resume")}
+          className="hero-resume-link"
+        >
+          Resume / CV
+        </a>
+      </div>
+
       <div className="hero-centered">
         <h1 className="hero-title">Lucky Mourya</h1>
         <h2 className="hero-subtitle">

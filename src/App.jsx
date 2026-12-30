@@ -1,4 +1,3 @@
-import Navbar from "./components/common/Navbar";
 import Home from "./sections/hero/Home";
 import ProjectsSection from "./sections/projects/ProjectsSection";
 import Experience from "./sections/experience/Experience";
@@ -23,9 +22,6 @@ const SectionDivider = () => (
 function App() {
   return (
     <div style={{ backgroundColor: "var(--bg-primary)" }}>
-      <header>
-        <Navbar />
-      </header>
       <main>
         <Home />
         <SectionDivider />

@@ -45,8 +45,6 @@ portfolio/
 │   │   └── projects/           # Local bundled WebP assets (slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp)
 │   ├── components/
 │   │   ├── common/             # Reusable UI widgets & standalone controls
-│   │   │   ├── Navbar.jsx
-│   │   │   ├── navbar.css
 │   │   │   ├── ScheduleButton.jsx
 │   │   │   ├── SocialMediaIcons.jsx
 │   │   │   ├── WhatsAppButton.jsx
@@ -92,12 +90,10 @@ portfolio/
 - **`src/main.jsx`**
   - _Responsibility_: Renders `<App />` into the DOM root using React `StrictMode`.
 - **`src/App.jsx`**
-  - _Responsibility_: Assembles page sections in vertical order (`Navbar`, `Home`, `ProjectsSection`, `Experience`, `AboutSection`, `ContactUsSection`, `Footer`, floating `WhatsAppButton`, and Vercel `Analytics`).
+  - _Responsibility_: Assembles page sections in vertical order (`Home`, `ProjectsSection`, `Experience`, `AboutSection`, `ContactUsSection`, `Footer`, floating `WhatsAppButton`, and Vercel `Analytics`).
 
 ### Common Components (`src/components/common/`)
 
-- **`src/components/common/Navbar.jsx`**
-  - _Responsibility_: Renders sticky translucent top navigation menu items, mobile drawer, smooth-scroll triggers, and `/Lucky_Mourya_Resume.pdf` download button.
 - **`src/components/common/SocialMediaIcons.jsx`**
   - _Responsibility_: Renders social link icons (LinkedIn, Upwork, GitHub, X/Twitter, Instagram). Supports custom prefix IDs for analytics tracking.
 - **`src/components/common/ScheduleButton.jsx`**
@@ -150,8 +146,6 @@ portfolio/
 
 ```
 App
-├── header
-│   └── Navbar (components/common/Navbar)
 ├── main
 │   ├── Home (sections/hero/Home)
 │   │   └── Header (sections/hero/Header)

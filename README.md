@@ -17,7 +17,7 @@ src/
 │   ├── images/          # profile.webp
 │   └── projects/        # slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp
 ├── components/
-│   ├── common/          # Navbar, ScheduleButton, SocialMediaIcons, WhatsAppButton
+│   ├── common/          # ScheduleButton, SocialMediaIcons, WhatsAppButton
 │   └── layout/          # SectionWrapper, Footer
 ├── sections/
 │   ├── about/           # AboutSection
