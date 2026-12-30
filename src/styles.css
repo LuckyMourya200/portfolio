@@ -112,23 +112,11 @@ h3 {
   font-family: var(--font-family-display);
 }
 
-a,
-button {
+a {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-
-a {
   color: inherit;
   text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
-  outline: none;
 }
 
 img {
@@ -311,40 +299,6 @@ img {
 
 .whatsapp-button a:active svg {
   filter: var(--shadow-drop-card);
-}
-
-@media (max-width: 768px) {
-  .section-wrapper {
-    padding: var(--space-12) var(--space-6);
-  }
-
-  .whatsapp-button {
-    bottom: var(--space-6);
-    right: var(--space-6);
-  }
-}
-
-/* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-    scroll-behavior: auto !important;
-  }
-
-  .project-link:hover,
-  .project-link:active,
-  .social-icon:hover,
-  .social-icon:active,
-  .whatsapp-button a:hover,
-  .whatsapp-button a:active {
-    transform: none !important;
-  }
 }
 
 /* Hero Section */
@@ -621,10 +575,6 @@ img {
 }
 
 /* Projects Section */
-.projects-section {
-  width: 100%;
-}
-
 .section-header {
   text-align: center;
   max-width: 700px;
@@ -849,10 +799,6 @@ img {
 }
 
 /* Experience Section */
-.exp-section {
-  width: 100%;
-}
-
 .exp-header {
   margin-bottom: var(--space-12);
 }
@@ -1015,10 +961,6 @@ img {
 }
 
 /* About Section */
-.about-section {
-  width: 100%;
-}
-
 .about-content-wrapper {
   display: flex;
   gap: var(--space-16);
@@ -1397,6 +1339,15 @@ img {
 }
 
 @media (max-width: 768px) {
+  .section-wrapper {
+    padding: var(--space-12) var(--space-6);
+  }
+
+  .whatsapp-button {
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+
   .hero-section {
     padding-top: var(--space-24);
     padding-bottom: var(--space-16);
@@ -1454,12 +1405,29 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
   .exp-item[data-reveal="hidden"],
   .service-card[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
   }
 
+  .project-link:hover,
+  .project-link:active,
+  .social-icon:hover,
+  .social-icon:active,
+  .whatsapp-button a:hover,
+  .whatsapp-button a:active,
   .hero-resume-link:hover,
   .hero-resume-link:active,
   .hero-btn-primary:hover,

@@ -55,6 +55,7 @@ async function prerender() {
         const cssPath = path.join(distDir, cssHref.replace(/^\//, ""));
         if (!fs.existsSync(cssPath)) return tag;
         const css = fs.readFileSync(cssPath, "utf8").trim();
+        fs.rmSync(cssPath, { force: true });
         return `<style>${css}</style>`;
       },
     );

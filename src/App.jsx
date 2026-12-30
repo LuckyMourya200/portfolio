@@ -607,7 +607,10 @@ const SERVICES = [
 const FOOTER_LINKS = ["Home", "Projects", "Experience", "About", "Contact me"];
 
 const SectionWrapper = ({ children, id, className = "" }) => (
-  <section id={id} className={`section-wrapper ${className}`}>
+  <section
+    id={id}
+    className={className ? `section-wrapper ${className}` : "section-wrapper"}
+  >
     <div className="section-content">{children}</div>
   </section>
 );
@@ -624,8 +627,8 @@ const SectionDivider = () => (
   />
 );
 
-const SocialMediaIcons = ({ style, idPrefix = "social" }) => (
-  <div className="social-icons" style={style}>
+const SocialMediaIcons = ({ idPrefix = "social" }) => (
+  <div className="social-icons">
     {SOCIAL_ICONS.map((icon) => (
       <a
         key={icon.id}
@@ -760,7 +763,7 @@ function App() {
 
         <SectionDivider />
 
-        <SectionWrapper id="projects" className="projects-section">
+        <SectionWrapper id="projects">
           <div className="section-header">
             <h2 className="section-title">Live Shipped Work</h2>
             <p className="section-subtitle">
@@ -839,7 +842,7 @@ function App() {
 
         <SectionDivider />
 
-        <SectionWrapper id="experience" className="exp-section">
+        <SectionWrapper id="experience">
           <div className="exp-header">
             <span className="exp-label">Career &amp; Verified Credentials</span>
             <h2 className="exp-title">Experience</h2>
@@ -858,7 +861,7 @@ function App() {
 
         <SectionDivider />
 
-        <SectionWrapper id="about" className="about-section">
+        <SectionWrapper id="about">
           <div className="about-content-wrapper">
             <div className="about-text-col">
               <span className="about-label">What I Ship</span>
