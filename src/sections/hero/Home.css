@@ -48,77 +48,7 @@
   font-size: 1.08rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  margin-bottom: var(--space-8);
   max-width: 540px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--text-primary);
-  color: var(--bg-primary);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  transition:
-    transform var(--transition-spring),
-    opacity var(--transition-fast);
-  text-decoration: none;
-}
-
-.btn-primary:hover {
-  opacity: 0.9;
-}
-
-.btn-primary:active {
-  transform: scale(0.97);
-}
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  font-weight: 600;
-  border-radius: var(--radius-full);
-  transition:
-    transform var(--transition-spring),
-    background-color var(--transition-fast);
-  text-decoration: none;
-}
-
-.btn-secondary:hover {
-  background-color: var(--border-subtle);
-}
-
-.btn-secondary:active {
-  transform: scale(0.97);
-}
-
-.hero-resume-link {
-  display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  transition: color var(--transition-fast);
-}
-
-.hero-resume-link:hover {
-  color: var(--text-primary);
 }
 
 .hero-visual {
@@ -168,11 +98,6 @@
 
   .hero-description {
     text-align: center;
-    margin-bottom: var(--space-6);
-  }
-
-  .hero-actions {
-    justify-content: center;
   }
 
   .profile-image-container {

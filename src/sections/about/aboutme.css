@@ -37,13 +37,6 @@
   line-height: 1.6;
 }
 
-.about-logistics {
-  margin-top: var(--space-4);
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-}
-
 .about-cards-grid {
   flex: 2;
   display: grid;

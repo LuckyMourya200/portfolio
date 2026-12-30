@@ -41,7 +41,14 @@ async function prerender() {
   try {
     execFileSync(
       process.execPath,
-      [viteBin, "build", "--ssr", "src/entry-server.jsx", "--outDir", "dist-ssr"],
+      [
+        viteBin,
+        "build",
+        "--ssr",
+        "src/entry-server.jsx",
+        "--outDir",
+        "dist-ssr",
+      ],
       { cwd: rootDir, stdio: "inherit" },
     );
 
@@ -55,11 +62,15 @@ async function prerender() {
 
     const heroHref = extractHeroPreloadHref(appHtml);
     if (!heroHref) {
-      throw new Error("Could not locate hashed hero profile WebP in rendered HTML.");
+      throw new Error(
+        "Could not locate hashed hero profile WebP in rendered HTML.",
+      );
     }
     const diskAsset = path.join(distDir, heroHref.replace(/^\//, ""));
     if (!fs.existsSync(diskAsset)) {
-      throw new Error(`SSR/client asset hash mismatch: ${heroHref} missing in dist/.`);
+      throw new Error(
+        `SSR/client asset hash mismatch: ${heroHref} missing in dist/.`,
+      );
     }
 
     const cleanAppHtml = appHtml.replace(

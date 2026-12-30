@@ -8,10 +8,8 @@ const experiences = [
     role: "Software Engineer — Full-Stack & Mobile",
     company: "Slayd Tech · Remote",
     description: [
-      "Re-architected React Native feed virtualization, Redux Toolkit selector memoization, and request deduplication across iOS and Android, cutting UI re-renders by 30%, redundant API calls by 35%, and production crashes by 20%.",
-      "Engineered end-to-end Razorpay checkout and cryptographic one-time claim-token auto-login across React Native, React web, and Django REST APIs, removing guest-checkout authentication friction.",
-      "Built a server-driven homepage widget engine and size-matched Complete-the-Set PDP upsell sheets with PostHog and Meta Pixel funnels (+20% PDP load speed), plus a 2-level interactive Experiment Launch voting system across mobile, Django batch APIs, and a live React ops dashboard.",
-      "Replaced legacy vision tagging with Gemini LLM + FashionSigLIP vector-similarity product classification and Top-CTR feed ranking; hardened universal deep linking to 95%+ reliability and reduced platform-specific UI regressions by 40%.",
+      "Improved React Native speed and stability across iOS and Android — 30% smoother feeds, 35% fewer server calls, 20% fewer crashes, and 40% fewer UI bugs.",
+      "Built Razorpay checkout, instant guest login, Gemini AI product search, and 20% faster product pages across React Native, React, and Django.",
     ],
     links: [
       { label: "slayd.in", url: "https://slayd.in/" },
@@ -30,9 +28,8 @@ const experiences = [
     role: "Full-Stack & Backend Engineer",
     company: "Acumensa Technologies · Remote",
     description: [
-      "Containerized and deployed multi-service Node.js, NestJS, and Java backends on AWS EC2 and S3 behind NGINX reverse proxies with automated Docker CI/CD pipelines.",
-      "Redesigned multi-stage MongoDB aggregation pipelines and compound indexing for campaign analytics APIs in NestJS, cutting report generation latency by 50%.",
-      "Engineered Java 17 (Spring Boot) transactional billing and compliance REST APIs on PostgreSQL with JWT RBAC, refactoring shared domain services with Java generics to reduce duplicate code by 60%.",
+      "Deployed Node.js, NestJS, and Java backend services on AWS (EC2 & S3) using Docker and automated CI/CD pipelines.",
+      "Cut MongoDB analytics latency by 50% in NestJS and reduced duplicate Java Spring Boot + PostgreSQL code by 60%.",
     ],
   },
   {
@@ -40,8 +37,7 @@ const experiences = [
     role: "React Native Engineer",
     company: "Lazy Trunk · Remote",
     description: [
-      "Architected low-latency multiplayer room matchmaking, turn timers, and live board synchronization on Firebase Realtime Database with offline-first deck caching in React Native.",
-      "Integrated In-App Purchases and Firebase analytics funnels across This or That (10,000+ installs) and Codewords: Online Multiplayer (5,000+ installs), reaching 15,000+ Google Play installs and lifting D7 retention by 25%.",
+      "Built real-time Firebase multiplayer sync, offline gameplay caching, and In-App Purchases for This or That and Codewords — reaching 15,000+ Google Play installs and +25% 7-day player retention.",
     ],
     links: [
       {
@@ -55,13 +51,11 @@ const experiences = [
     ],
   },
   {
-    duration: "Mar 2026 · Anthropic | 2022 — 2026 · SVVV Indore",
+    duration: "2022 — 2026",
     role: "Verified Certifications & Education",
-    company:
-      "Anthropic · Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore",
+    company: "Anthropic · SVVV, Indore",
     description: [
-      "Claude Code in Action — Anthropic (Issued Mar 2026 · Credential ID qt5kzngojiw3).",
-      "Claude 101 — Anthropic (Issued Mar 2026 · Credential ID o7zntg6cbciq).",
+      "Anthropic Certifications (Mar 2026): Claude Code in Action and Claude 101.",
       "B.Tech in Computer Science — Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore (2022–2026 · CGPA: 7.6/10).",
     ],
     links: [

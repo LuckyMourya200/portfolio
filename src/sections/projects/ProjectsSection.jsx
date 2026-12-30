@@ -1,4 +1,3 @@
-import { useState } from "react";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./footersection.css";
 import oaysis from "../../assets/projects/oaysis.webp";
@@ -7,12 +6,6 @@ import poppygridImg from "../../assets/projects/poppygrid.webp";
 import thisOrThatImg from "../../assets/projects/this-or-that.webp";
 import codewordsImg from "../../assets/projects/codewords.webp";
 import { track } from "@vercel/analytics/react";
-
-const CATEGORIES = [
-  { id: 1, name: "All" },
-  { id: 2, name: "Commerce & Social" },
-  { id: 3, name: "Multiplayer Games" },
-];
 
 const PROJECTS = [
   {
@@ -33,15 +26,12 @@ const PROJECTS = [
       },
     ],
     description:
-      "Full-stack fashion commerce across React Native (iOS & Android), React web, and Django REST.",
+      "Fashion shopping app and website live on iOS, Android, and the web (React Native, React & Django).",
     points: [
-      "Cut React Native feed re-renders by 30%, redundant API calls by 35%, and production crash rates by 20% via virtualization, Redux Toolkit memoization, and request deduplication",
-      "Engineered end-to-end Razorpay checkout and cryptographic one-time claim-token auto-login across React Native, React web, and Django REST APIs",
-      "Shipped server-driven homepage widgets and size-matched Complete-the-Set PDP upsell sheets (+20% PDP load speed) with PostHog and Meta Pixel funnels",
-      "Replaced legacy vision tagging with Gemini LLM + FashionSigLIP vector classification and Top-CTR feed ranking; hardened universal deep linking to 95%+ reliability and cut UI regressions by 40%",
+      "Improved app speed and stability — 30% smoother feeds, 35% fewer server calls, and 20% fewer crashes",
+      "Built end-to-end Razorpay checkout, instant guest login, and Gemini AI product search",
+      "Made product pages 20% faster with reliable app deep links (95%+ success)",
     ],
-    details:
-      "Owned end-to-end commerce reliability across mobile, web, and Django REST. In addition to feed virtualization and payment checkout flows, shipped a 2-level interactive Experiment Launch voting system spanning gesture-driven React Native bottom sheets (Reanimated and Gesture Handler), atomic Django batch APIs, and a live React operations dashboard, while resolving iOS viewport and lifecycle divergences.",
     category: "Commerce & Social",
   },
   {
@@ -58,13 +48,11 @@ const PROJECTS = [
       },
     ],
     description:
-      "US consumer social platform contract — rescued and shipped a full-screen Stories module in React Native.",
+      "US social app — stepped in to rescue and launch a full-screen Stories feature (React Native).",
     points: [
-      "Built camera capture, real-time filter rendering, gesture-driven editing, and resilient cloud media upload pipelines in React Native",
-      "Delivered a stalled production release where prior contractors failed, earning a 5.0/5.0 verified client review",
+      "Built camera capture, live filters, touch editing, and reliable cloud uploads",
+      "Delivered a stalled launch where earlier contractors failed, earning a 5.0/5 verified client rating",
     ],
-    details:
-      "Stepped into a blocked mobile milestone for a US social platform to untangle media capture reliability, gesture layering, and intermittent upload failures. Stabilized the Stories creation and upload pipeline from camera initialization through resilient cloud media persistence so the feature could ship to production cleanly.",
     category: "Commerce & Social",
   },
   {
@@ -84,13 +72,11 @@ const PROJECTS = [
       },
     ],
     description:
-      "Paired consumer and merchant React Native (Expo) Android suite for real-time messaging and business workflows.",
+      "Paired customer and merchant Android apps for live chat and business workflows (React Native & Expo).",
     points: [
-      "Architected bidirectional WebSocket chat with client-side image compression, manipulation, and multi-file upload flows across both apps",
-      "Integrated OAuth, Firebase Auth, targeted FCM push routing, and Google Play release pipelines (Android)",
+      "Built real-time chat with fast image compression and multi-photo uploads across both apps",
+      "Set up user login (OAuth & Firebase), push notifications, and Google Play launches",
     ],
-    details:
-      "Built and released two synchronized Android applications serving opposite sides of a consumer-to-merchant marketplace in React Native (Expo). Shared real-time WebSocket message contracts, client-side media optimization prior to upload, and role-targeted Firebase Cloud Messaging routing across consumer and business clients.",
     category: "Commerce & Social",
   },
   {
@@ -106,13 +92,11 @@ const PROJECTS = [
       },
     ],
     description:
-      "Cross-platform social party game built with React Native and Firebase at Lazy Trunk.",
+      "Social party mobile game live on Google Play (React Native & Firebase).",
     points: [
-      "Engineered offline-first deck caching with background Firebase sync, analytics funnels, and In-App Purchases",
-      "Scaled past 10,000+ organic Google Play installs with +25% D7 retention across published titles",
+      "Built offline-ready gameplay with background cloud sync and In-App Purchases",
+      "Reached 10,000+ organic installs with 25% higher 7-day player retention",
     ],
-    details:
-      "Designed local-first prompt deck caching so gameplay starts immediately even on unstable mobile networks, syncing content updates and purchase entitlements cleanly in the background with Firebase analytics instrumentation.",
     category: "Multiplayer Games",
   },
   {
@@ -128,29 +112,16 @@ const PROJECTS = [
       },
     ],
     description:
-      "Real-time multiplayer word-deduction Android game synchronized over Firebase Realtime Database at Lazy Trunk.",
+      "Real-time multiplayer word game live on Google Play (React Native & Firebase).",
     points: [
-      "Built low-latency room matchmaking, synchronized turn timers, and live board state sync in React Native",
-      "Shipped on Google Play with 5,000+ installs (part of 15,000+ combined installs and +25% D7 retention)",
+      "Built live game rooms, synced turn timers, and instant multiplayer board updates",
+      "Shipped on Google Play with 5,000+ installs and smooth real-time matches",
     ],
-    details:
-      "Implemented deterministic room state synchronization on Firebase Realtime Database so turn timers, clue submissions, and board reveals stay consistent across concurrent players with In-App Purchase support.",
     category: "Multiplayer Games",
   },
 ];
 
 const ProjectsSection = () => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-
-  const filteredProjects =
-    selectedCategory === "All"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === selectedCategory);
-
-  const handleCategoryClick = (categoryName) => {
-    setSelectedCategory(categoryName);
-  };
-
   const handleProjectClick = (projectName) => {
     track("Viewed Project", { project: projectName });
   };
@@ -160,48 +131,28 @@ const ProjectsSection = () => {
       <div className="section-header">
         <h2 className="section-title">Live Shipped Work</h2>
         <p className="section-subtitle">
-          Five production apps and full-stack platforms currently live on the
-          App Store, Google Play, and the web — with verifiable engineering
-          metrics.
+          Five production apps currently live on the App Store, Google Play, and
+          the web.
         </p>
       </div>
 
       <div className="metrics-grid">
         <div className="metric-card">
           <div className="metric-value">2.5+</div>
-          <div className="metric-label">Years Shipping Production</div>
+          <div className="metric-label">Years Experience</div>
         </div>
         <div className="metric-card">
           <div className="metric-value">15,000+</div>
-          <div className="metric-label">Google Play Installs</div>
+          <div className="metric-label">Play Store Installs</div>
         </div>
         <div className="metric-card">
-          <div className="metric-value">-30% / -35%</div>
-          <div className="metric-label">RN Re-Renders &amp; API Calls</div>
+          <div className="metric-value">5.0 / 5</div>
+          <div className="metric-label">Verified Client Rating</div>
         </div>
-        <div className="metric-card">
-          <div className="metric-value">5.0 / 5.0</div>
-          <div className="metric-label">Upwork Verified Client Rating</div>
-        </div>
-      </div>
-
-      <div className="categories-menu">
-        {CATEGORIES.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            id={`project-category-btn-${category.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-            onClick={() => handleCategoryClick(category.name)}
-            aria-pressed={selectedCategory === category.name}
-            className={`category-button ${selectedCategory === category.name ? "active" : ""}`}
-          >
-            {category.name}
-          </button>
-        ))}
       </div>
 
       <div className="projects-grid">
-        {filteredProjects.map((project) => (
+        {PROJECTS.map((project) => (
           <article key={project.title} className="project-card">
             <div className="card-media">
               <img
@@ -226,15 +177,6 @@ const ProjectsSection = () => {
                     <li key={pointIndex}>{point}</li>
                   ))}
                 </ul>
-              )}
-
-              {project.details && (
-                <details className="project-details">
-                  <summary className="project-details-summary">
-                    Architecture Deep-Dive
-                  </summary>
-                  <p className="project-details-body">{project.details}</p>
-                </details>
               )}
 
               {project.links && project.links.length > 0 && (

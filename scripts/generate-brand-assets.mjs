@@ -154,7 +154,9 @@ async function main() {
     .render()
     .asPng();
   fs.writeFileSync(path.join(publicDir, "icon-512.png"), icon512Png);
-  console.log(`[assets] Wrote public/icon-512.png (${icon512Png.length} bytes)`);
+  console.log(
+    `[assets] Wrote public/icon-512.png (${icon512Png.length} bytes)`,
+  );
 }
 
 main().catch((err) => {
