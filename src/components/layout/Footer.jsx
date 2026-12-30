@@ -37,8 +37,7 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-name">Lucky Mourya</span>
             <p className="footer-tagline">
-              Full-Stack &amp; Mobile Engineer (Developer Lucky) · React Native
-              · Expo · Next.js · Django · NestJS · AWS
+              Shipping mobile and web products, end to end.
             </p>
           </div>
 
