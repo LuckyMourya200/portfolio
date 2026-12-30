@@ -13,7 +13,7 @@
       ]
     },
     {
-      "source": "/(og-card\\.png|profile-og\\.webp|favicon\\.ico|favicon-32x32\\.png|icon\\.png|icon-512\\.png|apple-touch-icon\\.png)",
+      "source": "/(og-card\\.png|favicon\\.ico|favicon-32x32\\.png|icon\\.png|icon-512\\.png|apple-touch-icon\\.png)",
       "headers": [
         {
           "key": "Cache-Control",

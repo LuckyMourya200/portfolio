@@ -1,7 +1,7 @@
 import { track } from "@vercel/analytics/react";
-import "../projects/footersection.css";
-import ScheduleButton from "../../components/common/ScheduleButton";
-import SectionWrapper from "../../components/layout/SectionWrapper";
+import ScheduleButton from "../components/ScheduleButton";
+import SectionWrapper from "../components/SectionWrapper";
+import { WHATSAPP_URL } from "../components/WhatsAppButton";
 
 const ContactUsSection = () => {
   return (
@@ -23,7 +23,7 @@ const ContactUsSection = () => {
         </a>
         <a
           id="contact-link-whatsapp"
-          href="https://wa.me/919165309608?text=Hi%20Lucky!%20I%20saw%20your%20portfolio..."
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track("Contacted via WhatsApp")}

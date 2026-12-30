@@ -12,7 +12,6 @@
 
   --accent-primary: #ff6b00;
   --accent-hover: #e56000;
-  --accent-ghost: rgba(255, 107, 0, 0.1);
 
   /* Spacing System (8px Grid) */
   --space-1: 4px;
@@ -24,7 +23,6 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
-  --space-32: 128px;
 
   /* Radius System */
   --radius-sm: 8px;

@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
-import SectionWrapper from "../../components/layout/SectionWrapper";
-import "./aboutme.css";
+import SectionWrapper from "../components/SectionWrapper";
+import useReveal from "../useReveal";
 
 const services = [
   {
@@ -88,44 +87,7 @@ const services = [
 ];
 
 const ServiceCard = ({ icon, title, description, index }) => {
-  const cardRef = useRef(null);
-
-  useEffect(() => {
-    const currentCard = cardRef.current;
-    if (!currentCard || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (currentCard.getBoundingClientRect().top <= window.innerHeight * 0.95) {
-      return;
-    }
-
-    const handleTransitionEnd = (e) => {
-      if (e.target !== currentCard) return;
-      currentCard.style.transitionDelay = "";
-      currentCard.removeEventListener("transitionend", handleTransitionEnd);
-    };
-
-    currentCard.style.transitionDelay = `${index * 80}ms`;
-    currentCard.dataset.reveal = "hidden";
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          delete currentCard.dataset.reveal;
-          currentCard.addEventListener("transitionend", handleTransitionEnd);
-          observer.unobserve(currentCard);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
-    observer.observe(currentCard);
-    return () => {
-      delete currentCard.dataset.reveal;
-      currentCard.style.transitionDelay = "";
-      currentCard.removeEventListener("transitionend", handleTransitionEnd);
-      observer.disconnect();
-    };
-  }, [index]);
+  const cardRef = useReveal(index);
 
   return (
     <article className="service-card" ref={cardRef}>

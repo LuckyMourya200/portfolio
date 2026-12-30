@@ -1,5 +1,3 @@
-import "./sectionWrapper.css";
-
 const SectionWrapper = ({ children, id, className = "" }) => {
   return (
     <section id={id} className={`section-wrapper ${className}`}>

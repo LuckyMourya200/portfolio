@@ -10,19 +10,7 @@ const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 const viteBin = path.join(rootDir, "node_modules", "vite", "bin", "vite.js");
 
-const PRELOAD_MARKER = "<!--prerender-hero-preload-->";
 const ROOT_PLACEHOLDER = '<div id="root"></div>';
-
-function extractHeroPreloadHref(html) {
-  const match = html.match(/<img[^>]+src="(\/assets\/profile[^"]+\.webp)"/i);
-  if (match) return match[1];
-  const assetsDir = path.join(distDir, "assets");
-  if (!fs.existsSync(assetsDir)) return null;
-  const fallback = fs
-    .readdirSync(assetsDir)
-    .find((f) => /^profile-[A-Za-z0-9_-]+\.webp$/.test(f));
-  return fallback ? `/assets/${fallback}` : null;
-}
 
 async function prerender() {
   const indexPath = path.join(distDir, "index.html");
@@ -33,9 +21,6 @@ async function prerender() {
   const template = fs.readFileSync(indexPath, "utf8");
   if (!template.includes(ROOT_PLACEHOLDER)) {
     throw new Error(`Expected exact ${ROOT_PLACEHOLDER} in dist/index.html.`);
-  }
-  if (!template.includes(PRELOAD_MARKER)) {
-    throw new Error(`Expected ${PRELOAD_MARKER} marker in dist/index.html.`);
   }
 
   try {
@@ -60,29 +45,18 @@ async function prerender() {
       throw new Error("Prerender produced unexpectedly short HTML.");
     }
 
-    const heroHref = extractHeroPreloadHref(appHtml);
-    let preloadTag = "";
-    if (heroHref) {
-      const diskAsset = path.join(distDir, heroHref.replace(/^\//, ""));
-      if (!fs.existsSync(diskAsset)) {
-        throw new Error(
-          `SSR/client asset hash mismatch: ${heroHref} missing in dist/.`,
-        );
-      }
-      preloadTag = `<link rel="preload" as="image" href="${heroHref}" type="image/webp" fetchpriority="high" />`;
-    }
-
     const cleanAppHtml = appHtml.replace(
       /^(<link\s[^>]*rel="preload"[^>]*\/?>\s*)+/i,
       "",
     );
-    const finalHtml = template
-      .replace(PRELOAD_MARKER, preloadTag)
-      .replace(ROOT_PLACEHOLDER, `<div id="root">${cleanAppHtml}</div>`);
+    const finalHtml = template.replace(
+      ROOT_PLACEHOLDER,
+      () => `<div id="root">${cleanAppHtml}</div>`,
+    );
 
     fs.writeFileSync(indexPath, finalHtml, "utf8");
     console.log(
-      `[prerender] Wrote dist/index.html (${Buffer.byteLength(finalHtml, "utf8")} bytes, preload: ${heroHref || "none"})`,
+      `[prerender] Wrote dist/index.html (${Buffer.byteLength(finalHtml, "utf8")} bytes)`,
     );
   } finally {
     fs.rmSync(ssrDir, { recursive: true, force: true });

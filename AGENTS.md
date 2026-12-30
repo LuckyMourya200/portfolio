@@ -37,41 +37,14 @@ portfolio/
 ├── public/                     # Public static files (manifest, sitemap, robots, llms.txt, llms-full.txt, og-card.png, favicon.ico, icon-512.png, IndexNow key, Resume PDF)
 ├── scripts/
 │   ├── find-unused-styles.js   # Custom Node.js script for checking unused CSS classes
-│   ├── generate-brand-assets.mjs # One-time generator for og-card.png, favicon.ico, and icon-512.png
-│   └── prerender.mjs           # Zero-dependency Vite 8 + React 19 build-time prerender & hero preload injector
+│   └── prerender.mjs           # Zero-dependency Vite 8 + React 19 build-time prerender script
 ├── src/
 │   ├── assets/
-│   │   ├── images/             # Profile & general imagery (profile.webp)
 │   │   └── projects/           # Local bundled WebP assets (slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp)
-│   ├── components/
-│   │   ├── common/             # Reusable UI widgets & standalone controls
-│   │   │   ├── ScheduleButton.jsx
-│   │   │   ├── SocialMediaIcons.jsx
-│   │   │   ├── WhatsAppButton.jsx
-│   │   │   └── whatsapp.css
-│   │   └── layout/             # Layout wrappers & site footer
-│   │       ├── Footer.jsx
-│   │       ├── SectionWrapper.jsx
-│   │       └── sectionWrapper.css
-│   ├── sections/               # Modular page sections
-│   │   ├── about/
-│   │   │   ├── AboutSection.jsx
-│   │   │   └── aboutme.css
-│   │   ├── contact/
-│   │   │   └── ContactUsSection.jsx
-│   │   ├── experience/
-│   │   │   ├── Experience.jsx
-│   │   │   └── experience.css
-│   │   ├── hero/
-│   │   │   ├── Header.jsx
-│   │   │   ├── Home.css
-│   │   │   └── Home.jsx
-│   │   └── projects/
-│   │       ├── ProjectsSection.jsx
-│   │       └── footersection.css
-│   ├── styles/                 # Global design tokens & base styles
-│   │   ├── global.css
-│   │   └── tokens.css
+│   ├── components/             # Shared UI & layout components (Footer, ScheduleButton, SectionWrapper, SocialMediaIcons, WhatsAppButton)
+│   ├── sections/               # Page sections (Header, ProjectsSection, Experience, AboutSection, ContactUsSection)
+│   ├── styles/                 # Design tokens, base/shared styles, and section styles (tokens.css, global.css, sections.css)
+│   ├── useReveal.js            # Shared IntersectionObserver scroll-reveal hook
 │   ├── App.jsx                 # Main entry component assembling page sections
 │   ├── entry-server.jsx        # React 19 renderToString SSR entry for build-time prerendering
 │   └── main.jsx                # DOM root hydration (hydrateRoot with createRoot dev fallback)

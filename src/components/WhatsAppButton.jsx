@@ -1,14 +1,10 @@
-import "./whatsapp.css";
 import { track } from "@vercel/analytics/react";
 
+export const WHATSAPP_URL = `https://wa.me/919165309608?text=${encodeURIComponent(
+  "Hi Lucky! I saw your portfolio...",
+)}`;
+
 const WhatsAppButton = () => {
-  const phoneNumber = "919165309608";
-  const defaultMessage = "Hi Lucky! I saw your portfolio...";
-
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-    defaultMessage,
-  )}`;
-
   const handleWhatsAppClick = () => {
     track("Contacted via WhatsApp");
   };
@@ -17,7 +13,7 @@ const WhatsAppButton = () => {
     <div className="whatsapp-button">
       <a
         id="whatsapp-floating-btn"
-        href={whatsappUrl}
+        href={WHATSAPP_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"

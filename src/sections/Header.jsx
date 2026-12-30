@@ -1,7 +1,6 @@
 import { track } from "@vercel/analytics/react";
-import SocialMediaIcons from "../../components/common/SocialMediaIcons";
-import SectionWrapper from "../../components/layout/SectionWrapper";
-import "./Home.css";
+import SocialMediaIcons from "../components/SocialMediaIcons";
+import SectionWrapper from "../components/SectionWrapper";
 
 const ReactAtomIcon = ({ color }) => (
   <svg
@@ -216,21 +215,6 @@ const CORE_STACK = [
 ];
 
 const Header = () => {
-  const handleScrollTo = (e, sectionId) => {
-    e.preventDefault();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      element.scrollIntoView({
-        behavior: prefersReducedMotion ? "auto" : "smooth",
-        block: "start",
-      });
-      window.history.replaceState(null, "", `#${sectionId}`);
-    }
-  };
-
   return (
     <SectionWrapper id="home" className="hero-section">
       <div className="hero-top-bar">
@@ -262,7 +246,6 @@ const Header = () => {
           <a
             id="header-btn-projects"
             href="#projects"
-            onClick={(e) => handleScrollTo(e, "projects")}
             className="hero-btn-primary"
           >
             View Projects
@@ -270,7 +253,6 @@ const Header = () => {
           <a
             id="header-btn-contact"
             href="#contact-me"
-            onClick={(e) => handleScrollTo(e, "contact-me")}
             className="hero-btn-secondary"
           >
             Contact Me

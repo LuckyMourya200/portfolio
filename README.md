@@ -14,19 +14,13 @@ Personal portfolio for **Lucky Mourya** (Full-Stack & Mobile Software Engineer),
 ```text
 src/
 ├── assets/
-│   ├── images/          # profile.webp
 │   └── projects/        # slayd.webp, oaysis.webp, poppygrid.webp, this-or-that.webp, codewords.webp
-├── components/
-│   ├── common/          # ScheduleButton, SocialMediaIcons, WhatsAppButton
-│   └── layout/          # SectionWrapper, Footer
-├── sections/
-│   ├── about/           # AboutSection
-│   ├── contact/         # ContactUsSection
-│   ├── experience/      # Experience
-│   ├── hero/            # Home, Header
-│   └── projects/        # ProjectsSection
-├── styles/              # tokens.css, global.css
+├── components/          # Footer, ScheduleButton, SectionWrapper, SocialMediaIcons, WhatsAppButton
+├── sections/            # Header, ProjectsSection, Experience, AboutSection, ContactUsSection
+├── styles/              # tokens.css, global.css, sections.css
+├── useReveal.js         # Shared IntersectionObserver scroll-reveal hook
 ├── App.jsx
+├── entry-server.jsx
 └── main.jsx
 ```
 

@@ -1,6 +1,5 @@
-import { useEffect, useRef } from "react";
-import SectionWrapper from "../../components/layout/SectionWrapper";
-import "./experience.css";
+import SectionWrapper from "../components/SectionWrapper";
+import useReveal from "../useReveal";
 
 const experiences = [
   {
@@ -72,42 +71,7 @@ const experiences = [
 ];
 
 const TimelineItem = ({ exp, index }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top <= window.innerHeight * 0.95) return;
-
-    const handleTransitionEnd = (e) => {
-      if (e.target !== el) return;
-      el.style.transitionDelay = "";
-      el.removeEventListener("transitionend", handleTransitionEnd);
-    };
-
-    el.style.transitionDelay = `${index * 80}ms`;
-    el.dataset.reveal = "hidden";
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          delete el.dataset.reveal;
-          el.addEventListener("transitionend", handleTransitionEnd);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
-    observer.observe(el);
-    return () => {
-      delete el.dataset.reveal;
-      el.style.transitionDelay = "";
-      el.removeEventListener("transitionend", handleTransitionEnd);
-      observer.disconnect();
-    };
-  }, [index]);
+  const ref = useReveal(index);
 
   return (
     <article className="exp-item" ref={ref}>

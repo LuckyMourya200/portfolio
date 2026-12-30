@@ -1,10 +1,9 @@
-import SectionWrapper from "../../components/layout/SectionWrapper";
-import "./footersection.css";
-import oaysis from "../../assets/projects/oaysis.webp";
-import slaydImg from "../../assets/projects/slayd.webp";
-import poppygridImg from "../../assets/projects/poppygrid.webp";
-import thisOrThatImg from "../../assets/projects/this-or-that.webp";
-import codewordsImg from "../../assets/projects/codewords.webp";
+import SectionWrapper from "../components/SectionWrapper";
+import oaysis from "../assets/projects/oaysis.webp";
+import slaydImg from "../assets/projects/slayd.webp";
+import poppygridImg from "../assets/projects/poppygrid.webp";
+import thisOrThatImg from "../assets/projects/this-or-that.webp";
+import codewordsImg from "../assets/projects/codewords.webp";
 import { track } from "@vercel/analytics/react";
 
 const PROJECTS = [

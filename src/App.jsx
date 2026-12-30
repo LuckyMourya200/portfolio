@@ -1,10 +1,10 @@
-import Home from "./sections/hero/Home";
-import ProjectsSection from "./sections/projects/ProjectsSection";
-import Experience from "./sections/experience/Experience";
-import AboutSection from "./sections/about/AboutSection";
-import ContactUsSection from "./sections/contact/ContactUsSection";
-import Footer from "./components/layout/Footer";
-import WhatsAppButton from "./components/common/WhatsAppButton";
+import Header from "./sections/Header";
+import ProjectsSection from "./sections/ProjectsSection";
+import Experience from "./sections/Experience";
+import AboutSection from "./sections/AboutSection";
+import ContactUsSection from "./sections/ContactUsSection";
+import Footer from "./components/Footer";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { Analytics } from "@vercel/analytics/react";
 
 const SectionDivider = () => (
@@ -23,7 +23,7 @@ function App() {
   return (
     <div style={{ backgroundColor: "var(--bg-primary)" }}>
       <main>
-        <Home />
+        <Header />
         <SectionDivider />
         <ProjectsSection />
         <SectionDivider />

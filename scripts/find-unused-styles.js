@@ -23,6 +23,10 @@ function getFiles(dir, ext) {
   return results;
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 async function findUnusedStyles() {
   const srcDir = path.join(projectRoot, "src");
 
@@ -37,10 +41,12 @@ async function findUnusedStyles() {
   const unusedStyles = [];
 
   for (const styleFile of styleFiles) {
-    const styleContent = fs.readFileSync(styleFile, "utf8");
+    const styleContent = fs
+      .readFileSync(styleFile, "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/@import\s+[^;]+;/g, "");
 
-    // Extract class names from CSS (e.g. .my-class)
-    // Avoids matching decimals in CSS values like .5rem by requiring a letter, hyphen or underscore first
+    // Extract class names from CSS (e.g. .my-class), skipping decimal numbers like .5rem
     const classRegex = /\.([a-zA-Z_-][a-zA-Z0-9_-]*)/g;
     let match;
     const classNames = new Set();
@@ -50,9 +56,10 @@ async function findUnusedStyles() {
 
     const unusedInFile = [];
     for (const className of classNames) {
-      // Check if className is used in any JSX file.
-      // This is a simple substring check which is sufficient for most class names.
-      if (!allJsxContent.includes(className)) {
+      const tokenRegex = new RegExp(
+        `(?<![a-zA-Z0-9_-])${escapeRegex(className)}(?![a-zA-Z0-9_-])`,
+      );
+      if (!tokenRegex.test(allJsxContent)) {
         unusedInFile.push(className);
       }
     }

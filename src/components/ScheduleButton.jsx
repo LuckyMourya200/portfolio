@@ -1,5 +1,4 @@
 import { track } from "@vercel/analytics/react";
-import "../../sections/projects/footersection.css";
 
 const ScheduleButton = () => {
   const calendlyUrl = "https://calendly.com/luckymourya9000/30min";
