@@ -98,12 +98,20 @@ const ServiceCard = ({ icon, title, description, index }) => {
       return;
     }
 
+    const handleTransitionEnd = (e) => {
+      if (e.target !== currentCard) return;
+      currentCard.style.transitionDelay = "";
+      currentCard.removeEventListener("transitionend", handleTransitionEnd);
+    };
+
+    currentCard.style.transitionDelay = `${index * 80}ms`;
     currentCard.dataset.reveal = "hidden";
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           delete currentCard.dataset.reveal;
+          currentCard.addEventListener("transitionend", handleTransitionEnd);
           observer.unobserve(currentCard);
         }
       },
@@ -113,16 +121,14 @@ const ServiceCard = ({ icon, title, description, index }) => {
     observer.observe(currentCard);
     return () => {
       delete currentCard.dataset.reveal;
+      currentCard.style.transitionDelay = "";
+      currentCard.removeEventListener("transitionend", handleTransitionEnd);
       observer.disconnect();
     };
-  }, []);
+  }, [index]);
 
   return (
-    <article
-      className="service-card"
-      ref={cardRef}
-      style={{ transitionDelay: `${index * 80}ms` }}
-    >
+    <article className="service-card" ref={cardRef}>
       <div className="service-card-icon-wrap">{icon}</div>
       <h3 className="service-card-title">{title}</h3>
       <p className="service-card-desc">{description}</p>

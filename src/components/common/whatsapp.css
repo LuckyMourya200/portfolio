@@ -1,14 +1,58 @@
 .whatsapp-button {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
+  bottom: var(--space-8);
+  right: var(--space-8);
   z-index: 90;
-  transition: all 0.3s ease;
+}
+
+.whatsapp-button a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-spring);
+}
+
+.whatsapp-button a svg {
+  display: block;
+  filter: var(--shadow-drop-card);
+  transition: filter var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .whatsapp-button a:hover {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .whatsapp-button a:hover svg {
+    filter: var(--shadow-drop-floating);
+  }
+}
+
+.whatsapp-button a:focus-visible {
+  outline-offset: 2px;
+  border-radius: var(--radius-full);
+}
+
+.whatsapp-button a:active {
+  transform: scale(0.93);
+  transition: transform var(--transition-press);
+}
+
+.whatsapp-button a:active svg {
+  filter: var(--shadow-drop-card);
 }
 
 @media (max-width: 768px) {
   .whatsapp-button {
-    bottom: 20px;
-    right: 20px;
+    bottom: var(--space-6);
+    right: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button a:hover,
+  .whatsapp-button a:active {
+    transform: none !important;
   }
 }

@@ -80,12 +80,20 @@ const TimelineItem = ({ exp, index }) => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (el.getBoundingClientRect().top <= window.innerHeight * 0.95) return;
 
+    const handleTransitionEnd = (e) => {
+      if (e.target !== el) return;
+      el.style.transitionDelay = "";
+      el.removeEventListener("transitionend", handleTransitionEnd);
+    };
+
+    el.style.transitionDelay = `${index * 80}ms`;
     el.dataset.reveal = "hidden";
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           delete el.dataset.reveal;
+          el.addEventListener("transitionend", handleTransitionEnd);
           observer.unobserve(el);
         }
       },
@@ -95,16 +103,14 @@ const TimelineItem = ({ exp, index }) => {
     observer.observe(el);
     return () => {
       delete el.dataset.reveal;
+      el.style.transitionDelay = "";
+      el.removeEventListener("transitionend", handleTransitionEnd);
       observer.disconnect();
     };
-  }, []);
+  }, [index]);
 
   return (
-    <article
-      className="exp-item"
-      ref={ref}
-      style={{ transitionDelay: `${index * 80}ms` }}
-    >
+    <article className="exp-item" ref={ref}>
       <div className="exp-marker" aria-hidden="true">
         <div className="exp-square" />
         <div className="exp-line" />
