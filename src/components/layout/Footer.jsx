@@ -1,3 +1,4 @@
+import { track } from "@vercel/analytics/react";
 import "../../sections/projects/footersection.css";
 import SocialMediaIcons from "../common/SocialMediaIcons";
 
@@ -14,10 +15,18 @@ const Footer = () => {
         behavior: prefersReducedMotion ? "auto" : "smooth",
         block: "start",
       });
+      window.history.replaceState(null, "", `#${sectionId}`);
     }
   };
 
-  const links = ["Home", "Projects", "Experience", "About", "Contact me"];
+  const links = [
+    "Home",
+    "Projects",
+    "Experience",
+    "About",
+    "FAQ",
+    "Contact me",
+  ];
 
   return (
     <footer className="footer-root">
@@ -28,7 +37,8 @@ const Footer = () => {
           <div className="footer-brand">
             <span className="footer-name">Lucky Mourya</span>
             <p className="footer-tagline">
-              Full-Stack &amp; Mobile Engineer · React Native · Django · NestJS · AWS
+              Full-Stack &amp; Mobile Engineer (Developer Lucky) · React Native
+              · Expo · Next.js · Django · NestJS · AWS
             </p>
           </div>
 
@@ -52,6 +62,27 @@ const Footer = () => {
                     </li>
                   );
                 })}
+                <li>
+                  <a
+                    href="/Lucky_Mourya_Resume.pdf"
+                    id="footer-link-resume"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-nav-link"
+                    onClick={() => track("Downloaded Resume")}
+                  >
+                    Resume (PDF)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/llms.txt"
+                    id="footer-link-llms"
+                    className="footer-nav-link"
+                  >
+                    llms.txt
+                  </a>
+                </li>
               </ul>
             </nav>
           </div>
@@ -72,11 +103,11 @@ const Footer = () => {
 
         {/* Bottom row */}
         <div className="footer-bottom">
-          <span className="footer-copy">
+          <span className="footer-copy" suppressHydrationWarning>
             © {new Date().getFullYear()} Lucky Mourya. All rights reserved.
           </span>
           <span className="footer-made">
-            Indore, India · Available Worldwide
+            Built with <span className="footer-heart">♥</span> &amp; React
           </span>
         </div>
       </div>

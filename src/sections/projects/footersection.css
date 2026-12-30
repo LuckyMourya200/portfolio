@@ -28,10 +28,10 @@
 /* Metrics Grid */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: var(--space-6);
   margin-bottom: var(--space-12);
-  max-width: 900px;
+  max-width: 1080px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -39,12 +39,12 @@
 .metric-card {
   background: var(--bg-surface);
   border-radius: var(--radius-lg);
-  padding: var(--space-8) var(--space-4);
+  padding: var(--space-6) var(--space-4);
   text-align: center;
 }
 
 .metric-value {
-  font-size: 2.5rem;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
   font-weight: 700;
   color: var(--text-primary);
   letter-spacing: -0.02em;
@@ -52,7 +52,7 @@
 }
 
 .metric-label {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
@@ -105,8 +105,9 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition-spring), box-shadow var(--transition-spring);
-  animation: fadeUp 0.6s var(--spring-easing) both;
+  transition:
+    transform var(--transition-spring),
+    box-shadow var(--transition-spring);
 }
 
 .project-card:hover {
@@ -127,8 +128,10 @@
 }
 
 .project-image {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   transition: transform var(--transition-spring);
 }
@@ -171,7 +174,7 @@
 .project-points {
   list-style: none;
   padding: 0;
-  margin: 0 0 var(--space-6) 0;
+  margin: 0 0 var(--space-4) 0;
   flex-grow: 1;
 }
 
@@ -190,6 +193,48 @@
   left: 0;
   color: var(--text-primary);
   font-weight: 700;
+}
+
+.project-details {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.project-details-summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.project-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-details-summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1;
+}
+
+.project-details[open] .project-details-summary::after {
+  content: "−";
+  color: var(--text-primary);
+}
+
+.project-details-body {
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .project-links {
@@ -241,12 +286,13 @@
 }
 
 .contact-description {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--text-secondary);
   margin-bottom: var(--space-8);
-  max-width: 600px;
+  max-width: 640px;
   margin-left: auto;
   margin-right: auto;
+  line-height: 1.6;
 }
 
 .schedule-button {
@@ -259,7 +305,9 @@
   font-weight: 600;
   font-size: 1.1rem;
   border-radius: var(--radius-full);
-  transition: transform var(--transition-spring), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-spring),
+    opacity var(--transition-fast);
   text-decoration: none;
 }
 
@@ -269,6 +317,28 @@
 
 .schedule-button:active {
   transform: scale(0.97);
+}
+
+.contact-direct-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.contact-direct-link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition-fast);
+}
+
+.contact-direct-link:hover {
+  color: var(--text-primary);
 }
 
 /* Footer Section */
@@ -307,7 +377,7 @@
 .footer-tagline {
   font-size: 0.95rem;
   color: var(--text-secondary);
-  max-width: 300px;
+  max-width: 340px;
   line-height: 1.6;
 }
 
@@ -370,25 +440,33 @@
 }
 
 /* Responsive Overrides */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .metrics-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-4);
   }
-  
+}
+
+@media (max-width: 768px) {
   .footer-root {
     padding-bottom: var(--space-24);
   }
-  
+
   .footer-top {
     grid-template-columns: 1fr;
     gap: var(--space-8);
   }
-  
+
   .footer-bottom {
     flex-direction: column;
     gap: var(--space-4);
     align-items: flex-start;
     text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .metrics-grid {
+    grid-template-columns: 1fr;
   }
 }

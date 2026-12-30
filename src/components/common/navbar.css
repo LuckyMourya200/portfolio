@@ -44,13 +44,19 @@
 }
 
 .download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   font-size: 0.9rem;
   font-weight: 600;
   background: var(--text-primary);
   color: var(--bg-primary);
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-full);
-  transition: transform var(--transition-spring), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-spring),
+    opacity var(--transition-fast);
 }
 
 .download-btn:hover {
@@ -91,7 +97,9 @@
   height: 2px;
   background: var(--text-primary);
   border-radius: 2px;
-  transition: transform var(--transition-spring), opacity var(--transition-fast);
+  transition:
+    transform var(--transition-spring),
+    opacity var(--transition-fast);
   transform-origin: center;
 }
 
@@ -120,7 +128,10 @@
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
-  transition: transform var(--transition-spring), opacity var(--transition-fast), visibility 0s linear 0.4s;
+  transition:
+    transform var(--transition-spring),
+    opacity var(--transition-fast),
+    visibility 0s linear 0.4s;
   pointer-events: none;
 }
 
@@ -128,7 +139,10 @@
   transform: translateY(0);
   opacity: 1;
   visibility: visible;
-  transition: transform var(--transition-spring), opacity var(--transition-fast), visibility 0s;
+  transition:
+    transform var(--transition-spring),
+    opacity var(--transition-fast),
+    visibility 0s;
   pointer-events: auto;
 }
 

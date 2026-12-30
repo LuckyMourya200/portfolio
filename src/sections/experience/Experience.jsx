@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 import SectionWrapper from "../../components/layout/SectionWrapper";
 import "./experience.css";
 
@@ -9,15 +8,16 @@ const experiences = [
     role: "Software Engineer — Full-Stack & Mobile",
     company: "Slayd Tech · Remote",
     description: [
-      "Cut React Native feed re-renders by 30%, redundant API calls by 35%, and production crashes by 20% across iOS and Android.",
-      "Built end-to-end Razorpay checkout and one-time claim-token guest auto-login across React Native, React web, and Django REST.",
-      "Shipped Gemini LLM + FashionSigLIP vector product classification, Top-CTR feed ranking, and server-driven PDP upsell flows with PostHog & Meta Pixel analytics.",
+      "Re-architected React Native feed virtualization, Redux Toolkit selector memoization, and request deduplication across iOS and Android, cutting UI re-renders by 30%, redundant API calls by 35%, and production crashes by 20%.",
+      "Engineered end-to-end Razorpay checkout and cryptographic one-time claim-token auto-login across React Native, React web, and Django REST APIs, removing guest-checkout authentication friction.",
+      "Built a server-driven homepage widget engine and size-matched Complete-the-Set PDP upsell sheets with PostHog and Meta Pixel funnels (+20% PDP load speed), plus a 2-level interactive Experiment Launch voting system across mobile, Django batch APIs, and a live React ops dashboard.",
+      "Replaced legacy vision tagging with Gemini LLM + FashionSigLIP vector-similarity product classification and Top-CTR feed ranking; hardened universal deep linking to 95%+ reliability and reduced platform-specific UI regressions by 40%.",
     ],
     links: [
       { label: "slayd.in", url: "https://slayd.in/" },
       {
         label: "iOS App Store",
-        url: "https://apps.apple.com/in/app/slayd-app/id6749233916",
+        url: "https://apps.apple.com/in/app/slayd-trend-shopping-app/id6749233916",
       },
       {
         label: "Google Play",
@@ -30,8 +30,9 @@ const experiences = [
     role: "Full-Stack & Backend Engineer",
     company: "Acumensa Technologies · Remote",
     description: [
-      "Deployed containerized Node.js/NestJS and Java services on AWS EC2 & S3 behind NGINX with automated Docker CI/CD pipelines.",
-      "Redesigned MongoDB aggregation pipelines to cut campaign analytics latency by 50%, and refactored Java 17 Spring Boot + PostgreSQL APIs to reduce duplicate domain logic by 60%.",
+      "Containerized and deployed multi-service Node.js, NestJS, and Java backends on AWS EC2 and S3 behind NGINX reverse proxies with automated Docker CI/CD pipelines.",
+      "Redesigned multi-stage MongoDB aggregation pipelines and compound indexing for campaign analytics APIs in NestJS, cutting report generation latency by 50%.",
+      "Engineered Java 17 (Spring Boot) transactional billing and compliance REST APIs on PostgreSQL with JWT RBAC, refactoring shared domain services with Java generics to reduce duplicate code by 60%.",
     ],
   },
   {
@@ -39,7 +40,8 @@ const experiences = [
     role: "React Native Engineer",
     company: "Lazy Trunk · Remote",
     description: [
-      "Engineered real-time Firebase multiplayer state sync, offline caching, and In-App Purchases for two published titles ('This or That' & 'Codewords'), reaching 15,000+ Google Play installs.",
+      "Architected low-latency multiplayer room matchmaking, turn timers, and live board synchronization on Firebase Realtime Database with offline-first deck caching in React Native.",
+      "Integrated In-App Purchases and Firebase analytics funnels across This or That (10,000+ installs) and Codewords: Online Multiplayer (5,000+ installs), reaching 15,000+ Google Play installs and lifting D7 retention by 25%.",
     ],
     links: [
       {
@@ -53,11 +55,14 @@ const experiences = [
     ],
   },
   {
-    duration: "Mar 2026 · Verified Credentials",
-    role: "Claude Code in Action & Claude 101",
-    company: "Anthropic",
+    duration: "Mar 2026 · Anthropic | 2022 — 2026 · SVVV Indore",
+    role: "Verified Certifications & Education",
+    company:
+      "Anthropic · Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore",
     description: [
-      "Verified production AI-assisted engineering certifications issued by Anthropic.",
+      "Claude Code in Action — Anthropic (Issued Mar 2026 · Credential ID qt5kzngojiw3).",
+      "Claude 101 — Anthropic (Issued Mar 2026 · Credential ID o7zntg6cbciq).",
+      "B.Tech in Computer Science — Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore (2022–2026 · CGPA: 7.6/10).",
     ],
     links: [
       {
@@ -77,40 +82,42 @@ const TimelineItem = ({ exp, index }) => {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top <= window.innerHeight * 0.95) return;
 
-    if (typeof IntersectionObserver === "undefined") {
-      el.classList.add("exp-item--visible");
-      return;
-    }
+    el.dataset.reveal = "hidden";
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add("exp-item--visible");
+          delete el.dataset.reveal;
           observer.unobserve(el);
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      delete el.dataset.reveal;
+      observer.disconnect();
+    };
   }, []);
 
   return (
-    <div
+    <article
       className="exp-item"
       ref={ref}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
-      <div className="exp-marker">
+      <div className="exp-marker" aria-hidden="true">
         <div className="exp-square" />
         <div className="exp-line" />
       </div>
 
       <div className="exp-content">
-        <span className="exp-duration">{exp.duration}</span>
+        <time className="exp-duration">{exp.duration}</time>
         <h3 className="exp-role">{exp.role}</h3>
         <h4 className="exp-company">{exp.company}</h4>
         <ul className="exp-description">
@@ -119,7 +126,10 @@ const TimelineItem = ({ exp, index }) => {
           ))}
         </ul>
         {exp.links && exp.links.length > 0 && (
-          <div className="project-links" style={{ marginTop: "var(--space-3)" }}>
+          <div
+            className="project-links"
+            style={{ marginTop: "var(--space-3)" }}
+          >
             {exp.links.map((lnk) => (
               <a
                 key={lnk.label}
@@ -134,37 +144,25 @@ const TimelineItem = ({ exp, index }) => {
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
-};
-
-TimelineItem.propTypes = {
-  exp: PropTypes.shape({
-    duration: PropTypes.string.isRequired,
-    role: PropTypes.string.isRequired,
-    company: PropTypes.string.isRequired,
-    description: PropTypes.arrayOf(PropTypes.string).isRequired,
-    links: PropTypes.arrayOf(
-      PropTypes.shape({
-        label: PropTypes.string.isRequired,
-        url: PropTypes.string.isRequired,
-      })
-    ),
-  }).isRequired,
-  index: PropTypes.number.isRequired,
 };
 
 const Experience = () => {
   return (
     <SectionWrapper id="experience" className="exp-section">
       <div className="exp-header">
-        <span className="exp-label">Career &amp; Credentials</span>
+        <span className="exp-label">Career &amp; Verified Credentials</span>
         <h2 className="exp-title">Experience</h2>
       </div>
 
       <div className="exp-timeline">
         {experiences.map((exp, i) => (
-          <TimelineItem key={`${exp.company}-${exp.role}`} exp={exp} index={i} />
+          <TimelineItem
+            key={`${exp.company}-${exp.role}`}
+            exp={exp}
+            index={i}
+          />
         ))}
       </div>
     </SectionWrapper>

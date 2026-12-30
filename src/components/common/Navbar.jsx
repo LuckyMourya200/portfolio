@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import PropTypes from "prop-types";
 import { track } from "@vercel/analytics/react";
 import "./navbar.css";
 
 const Navbar = ({
-  menuItems = ["Home", "Projects", "Experience", "About", "Contact me"],
+  menuItems = ["Home", "Projects", "Experience", "About", "FAQ", "Contact me"],
   buttonText = "Resume",
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -48,10 +47,9 @@ const Navbar = ({
     };
   }, [isMobileMenuOpen]);
 
-  const handleDownload = () => {
+  const handleResumeClick = () => {
     setIsMobileMenuOpen(false);
     track("Downloaded Resume");
-    window.open("/Lucky_Mourya_Resume.pdf", "_blank", "noopener,noreferrer");
   };
 
   const handleScroll = (e, section) => {
@@ -67,6 +65,7 @@ const Navbar = ({
         behavior: prefersReducedMotion ? "auto" : "smooth",
         block: "start",
       });
+      window.history.replaceState(null, "", `#${sectionId}`);
     }
   };
 
@@ -113,14 +112,16 @@ const Navbar = ({
           </div>
 
           <div className="nav-actions">
-            <button
-              type="button"
+            <a
               id="nav-btn-resume"
+              href="/Lucky_Mourya_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="download-btn"
-              onClick={handleDownload}
+              onClick={handleResumeClick}
             >
               {buttonText}
-            </button>
+            </a>
           </div>
         </div>
       </nav>
@@ -146,22 +147,19 @@ const Navbar = ({
               </a>
             );
           })}
-          <button
-            type="button"
+          <a
+            href="/Lucky_Mourya_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
             className="download-btn mobile-drawer-btn"
-            onClick={handleDownload}
+            onClick={handleResumeClick}
           >
             {buttonText}
-          </button>
+          </a>
         </div>
       </div>
     </>
   );
-};
-
-Navbar.propTypes = {
-  menuItems: PropTypes.arrayOf(PropTypes.string),
-  buttonText: PropTypes.string,
 };
 
 export default Navbar;

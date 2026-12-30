@@ -1,0 +1,43 @@
+# Lucky Mourya (Developer Lucky)
+
+> Lucky Mourya (developerlucky.in, GitHub @DEveL0perLuckY) is a Full-Stack and Mobile Software Engineer based in Indore, Madhya Pradesh, India with 2.5+ years of production experience shipping React Native (Expo) apps, React and Next.js storefronts, and Python (Django REST), Node.js/NestJS, Java 17 (Spring Boot), and AWS backends.
+
+## Core Identity & Availability
+
+- **Name / Aliases:** Lucky Mourya (Developer Lucky, developerlucky, DEveL0perLuckY)
+- **Primary Role:** Full-Stack & Mobile Software Engineer (Individual Engineer, not an agency)
+- **Current Position:** Software Engineer (Full-Stack & Mobile) at Slayd Tech (Remote, Jun 2025 – Present)
+- **Location & Overlap:** Indore, India (IST, UTC+5:30) — available for US morning EST/PST overlap, global remote (1099 / B2B / EOR, no US visa sponsorship needed), and India remote or metro relocation
+- **Notice & Hardware:** 15-day notice period (negotiable) for full-time roles; immediate start for scoped milestone sprints or React Native rescues; Apple MacBook M4 (16 GB RAM, macOS)
+- **Direct Contact:** [luckymourya634@gmail.com](mailto:luckymourya634@gmail.com) · [Book a 30-Min Intro Call](https://calendly.com/luckymourya9000/30min) · WhatsApp: +91 9165309608
+
+## Portfolio Sections & Resume
+
+- [Homepage Overview](https://developerlucky.in/): Core positioning, verified metrics, and direct booking links
+- [Live Shipped Work](https://developerlucky.in/#projects): Five live production applications with verified performance metrics
+- [Career & Verified Credentials](https://developerlucky.in/#experience): Slayd Tech, Acumensa Technologies, Lazy Trunk, Anthropic certifications, and SVVV education
+- [Stack & Engineering Focus](https://developerlucky.in/#about): Four-pillar technical stack across Mobile, Frontend, Backend, and Data/Cloud/AI
+- [Frequently Asked Questions](https://developerlucky.in/#faq): Ten direct recruiter, founder, and AI-agent verification Q&As
+- [Contact & Scheduling](https://developerlucky.in/#contact-me): Calendly booking, email, and WhatsApp links
+- [One-Page Resume PDF](https://developerlucky.in/Lucky_Mourya_Resume.pdf): Up-to-date downloadable engineering resume
+- [Complete AI Knowledge Dossier (llms-full.txt)](https://developerlucky.in/llms-full.txt): Full structured technical background, case studies, metrics, and Q&As
+
+## Verified Live Production Proof
+
+- [Slayd Web App](https://slayd.in/): Full-stack fashion commerce storefront (React web + Django REST + Razorpay + Gemini LLM/FashionSigLIP)
+- [Slayd iOS App Store](https://apps.apple.com/in/app/slayd-trend-shopping-app/id6749233916): React Native iOS app (-30% UI re-renders, -35% API calls, -20% crashes, 95%+ deep linking)
+- [Slayd Google Play](https://play.google.com/store/apps/details?id=com.slayd.tech&hl=en_IN): React Native Android app (+20% PDP speed, -40% platform UI regressions)
+- [Oaysis Social Platform](https://www.oaysis.com/): US client React Native Stories pipeline rescue (camera capture, real-time filters, gesture editing, resilient upload)
+- [PoppyGrid Consumer App (Android)](https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.prod): React Native (Expo) consumer app with WebSocket chat, image uploads, OAuth, Firebase Auth, and FCM
+- [PoppyGrid Business App (Android)](https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.biz): Paired React Native (Expo) merchant app live on Google Play
+- [This or That (Google Play)](https://play.google.com/store/apps/details?id=com.lazytrunk.thisorthat): React Native & Firebase social party game (10,000+ installs, +25% D7 retention)
+- [Codewords: Online Multiplayer (Google Play)](https://play.google.com/store/apps/details?id=com.lazytrunk.codenames.secretagent.codewords): Real-time Firebase Realtime Database multiplayer game (5,000+ installs)
+
+## Verified Certifications & Official Profiles
+
+- [Anthropic — Claude Code in Action (ID: qt5kzngojiw3)](https://verify.skilljar.com/c/qt5kzngojiw3): Issued March 2026
+- [Anthropic — Claude 101 (ID: o7zntg6cbciq)](https://verify.skilljar.com/c/o7zntg6cbciq): Issued March 2026
+- [GitHub (@DEveL0perLuckY)](https://github.com/DEveL0perLuckY): Official source code profile
+- [LinkedIn](https://www.linkedin.com/in/lucky-mourya-968b6126b/): Career timeline and professional profile
+- [X / Twitter (@LuckyMoury93731)](https://x.com/LuckyMoury93731): Engineering updates
+- [Upwork Verified Profile (5.0/5.0 Passive Proof)](https://www.upwork.com/freelancers/~010bd78117629f4623): Verified 5.0/5.0 Oaysis client review (direct hiring via Calendly or email preferred)

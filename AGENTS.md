@@ -34,9 +34,11 @@ The application follows a **Modular Section-Based Architecture**:
 ```
 portfolio/
 ├── .agents/                    # Agent skills, rules, and configuration
-├── public/                     # Public static files (manifest, sitemap, robots, favicons)
+├── public/                     # Public static files (manifest, sitemap, robots, llms.txt, llms-full.txt, og-card.png, favicon.ico, icon-512.png, IndexNow key, Resume PDF)
 ├── scripts/
-│   └── find-unused-styles.js   # Custom Node.js script for checking unused CSS classes
+│   ├── find-unused-styles.js   # Custom Node.js script for checking unused CSS classes
+│   ├── generate-brand-assets.mjs # One-time generator for og-card.png, favicon.ico, and icon-512.png
+│   └── prerender.mjs           # Zero-dependency Vite 8 + React 19 build-time prerender & hero preload injector
 ├── src/
 │   ├── assets/
 │   │   ├── images/             # Profile & general imagery (profile.webp)
@@ -62,6 +64,9 @@ portfolio/
 │   │   ├── experience/
 │   │   │   ├── Experience.jsx
 │   │   │   └── experience.css
+│   │   ├── faq/
+│   │   │   ├── FaqSection.jsx
+│   │   │   └── faq.css
 │   │   ├── hero/
 │   │   │   ├── Header.jsx
 │   │   │   ├── Home.css
@@ -73,9 +78,11 @@ portfolio/
 │   │   ├── global.css
 │   │   └── tokens.css
 │   ├── App.jsx                 # Main entry component assembling page sections
-│   └── main.jsx                # DOM root initialization
+│   ├── entry-server.jsx        # React 19 renderToString SSR entry for build-time prerendering
+│   └── main.jsx                # DOM root hydration (hydrateRoot with createRoot dev fallback)
 ├── eslint.config.js
 ├── package.json
+├── vercel.json                 # Edge cache headers, strict CSP/security headers, cleanUrls
 └── vite.config.js
 ```
 
@@ -242,6 +249,7 @@ A comprehensive design audit evaluated the portfolio against Apple Design princi
 The finalized design direction transforms the portfolio into a premium, Apple-inspired experience that positions the owner as a Principal/Senior Engineer. It mandates a shift from noisy "vibe coding" to extreme restraint, optical alignment, typography-driven hierarchy, and physical motion.
 
 **Key Technical & Design Constraints:**
+
 1. **Tokens Over Magic Numbers**: ALL styling must use a new `:root` CSS variable system (`tokens.css`) defining exact color, spacing (8px grid), and radius semantics.
 2. **Typography**: Adopt `system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif`. Use negative tracking (`-0.03em`) on display headers and precise line heights.
 3. **Motion**: Implement instant pointer-down scale (`transform: scale(0.97)`). Use interruptible cubic-bezier transitions (`0.4s cubic-bezier(0.16, 1, 0.3, 1)`) mimicking critically damped springs. Provide global `@media (prefers-reduced-motion: reduce)` support.
@@ -250,15 +258,18 @@ The finalized design direction transforms the portfolio into a premium, Apple-in
 6. **No Breakage**: Vercel `@vercel/analytics` `onClick` handlers and all specific `id` attributes must remain perfectly intact.
 
 **Implementation Phases:**
+
 - **Phase 1 (Foundation)**: Create `styles/tokens.css` and `styles/global.css`.
 - **Phase 2 (Layout)**: Build new sticky `Navbar.jsx` with mobile sheet and `SectionWrapper.jsx`.
 - **Phase 3 (Hero & Typography)**: Refactor Hero to remove fragile `margin-left: 30%` hack.
 - **Phase 4 (Projects)**: Redesign project cards into premium technical case studies.
 - **Phase 5 (Experience & About)**: Clean up timelines and competency grids.
+
 ## 14. Final Architecture (2026-08-10 Redesign)
 
 The application now utilizes a global `SectionWrapper` constraint for consistent maximum width (`1200px`) and centered alignment.
 The root layout in `App.jsx` cleanly composes:
+
 - `Navbar` (Sticky, translucent, with mobile drawer)
 - `Home` (Hero section)
 - `ProjectsSection` (Elevated in priority, editorial grid)
@@ -301,7 +312,7 @@ The root layout in `App.jsx` cleanly composes:
 ## 20. Responsive Rules
 
 - **Mobile First**: The base CSS targets mobile layouts.
-- **Breakpoints**: 
+- **Breakpoints**:
   - `<= 480px`: Single column layouts.
   - `<= 768px`: Tablet refinements (tighter padding).
   - `<= 1024px`: Breakpoints for 2-column to 1-column grid shifts.
@@ -310,13 +321,14 @@ The root layout in `App.jsx` cleanly composes:
 ## 21. Completed Redesign
 
 The 6-phase Redesign Implementation Roadmap was fully executed:
+
 1. `tokens.css` and `global.css` were created and imported into `main.jsx`.
 2. Layouts were wrapped in `SectionWrapper` and `Navbar` was modernized.
 3. The Hero section `.offset` hacks were removed.
 4. Projects were redesigned into 4:3 cards and shifted up in the hierarchy.
 5. Experience timelines were simplified and About cards updated.
 6. Reduced motion and focus states were validated.
-The build runs perfectly and the design achieves a premium, Apple-inspired aesthetic.
+   The build runs perfectly and the design achieves a premium, Apple-inspired aesthetic.
 
 ## 22. Content & Live-Links Overhaul (2026-12-26)
 
@@ -330,3 +342,11 @@ The build runs perfectly and the design achieves a premium, Apple-inspired aesth
 - **Dead File Removal**: Removed legacy unimported assets and deprecated wrapper components.
 - **SEO & Render Performance**: Removed unused Google Fonts `Poppins` `<link>` tags from `index.html`, aligned `theme-color` to `#ff6b00` (`tokens.css` & `manifest.json`), fixed JSON-LD `sameAs` (removed `mailto:`), updated descriptions to `2.5+ years`, updated `sitemap.xml` `lastmod`, and bumped ESLint React version to `19.0`.
 - **Email, A11y & Audit Alignment (2026-12-29)**: Standardized contact email across `index.html`, `Header.jsx`, `Footer.jsx`, and synced `public/Lucky_Mourya_Resume.pdf` to `luckymourya634@gmail.com`; added `<header>`/`<main>` landmarks, mobile drawer keyboard/focus/scroll-lock accessibility, WhatsApp `wa.me` format & z-index fixes, mobile grid/link overflow guards, Twitter card `name=` attributes, reduced-motion visibility/delay rules, and aligned `.agents/` rules, `README.md`, and `AGENTS.md` with live code.
+
+## 24. Technical SEO, AI Prerender, CWV & WCAG AA Overhaul (2026-12-30)
+
+- **Zero-Dependency Build-Time Prerender**: Added `src/entry-server.jsx`, `scripts/prerender.mjs`, and `hydrateRoot` fallback in `src/main.jsx` (`npm run build` runs `vite build && node scripts/prerender.mjs`), injecting full prerendered HTML and a disk-verified hashed hero `<link rel="preload" as="image" fetchpriority="high">` into `dist/index.html` while removing `dist-ssr/`.
+- **Edge Caching & Security Headers (`vercel.json`)**: Added immutable 1-year caching on `/assets/*`, `X-Robots-Tag: index, follow` on `/Lucky_Mourya_Resume.pdf`, `text/plain; charset=utf-8` on `/llms.txt` & `/llms-full.txt`, strict CSP & security headers, and `cleanUrls: true` / `trailingSlash: false` without soft-404 catch-all rewrites.
+- **WCAG AA Contrast, Progressive Reveals & LCP**: Upgraded `--text-secondary` to `#6e6e73` (`5.07:1` on `#ffffff`, `4.66:1` on `#f5f5f7`) and `:focus-visible` to `var(--accent-hover)` (`#e56000`, `3.50:1`); switched `.exp-item` and `.service-card` to default-visible CSS with `[data-reveal="hidden"]` below-the-fold progressive enhancement; eliminated Hero frame-0 `opacity: 0` animation and `decoding="async"`.
+- **Structured Data, FAQ & AI Discovery**: Added `src/sections/faq/FaqSection.jsx` (`#faq`, 10 verified Q&As matching the unified 6-node JSON-LD `@graph` in `index.html` 1:1), `public/llms.txt`, `public/llms-full.txt`, explicit AI crawler allowlist in `public/robots.txt`, IndexNow key file, branded `1200×630` `public/og-card.png`, multi-size `public/favicon.ico`, and `public/icon-512.png`.
+- **Hygiene & Conversion**: Removed `prop-types` (React 19 no-op) and unwhitelisted Instagram icon, converted Navbar/Footer Resume controls to crawlable `<a href="/Lucky_Mourya_Resume.pdf">`, added `track("Clicked Calendly")`, updated Slayd iOS URL to canonical `slayd-trend-shopping-app`, set intrinsic square project logo dimensions, and added PDF `/Keywords` metadata in `sandbox/resume_engine/generate_resume.mjs`.

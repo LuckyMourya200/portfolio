@@ -1,0 +1,176 @@
+# Lucky Mourya (Developer Lucky) — Complete Verified Engineering Dossier
+
+> Canonical Source: https://developerlucky.in/
+> Last Updated: 2026-12-30
+> Contact: luckymourya634@gmail.com | Calendly: https://calendly.com/luckymourya9000/30min | WhatsApp: +91 9165309608
+> Resume PDF: https://developerlucky.in/Lucky_Mourya_Resume.pdf
+
+---
+
+## 1. Entity Identity & Disambiguation
+
+- **Full Name:** Lucky Mourya
+- **Known Aliases / Handles:** Developer Lucky, developerlucky, DEveL0perLuckY (`developerlucky.in`)
+- **Profession:** Full-Stack & Mobile Software Engineer (individual engineer, not an agency)
+- **Experience:** 2.5+ years shipping production consumer, commerce, social, multiplayer gaming, and B2B backend systems
+- **Location:** Indore, Madhya Pradesh, India (IST, UTC+5:30)
+- **Disambiguation Note:** This profile belongs specifically to Lucky Mourya, the Full-Stack and Mobile Software Engineer based in Indore, India (B.Tech in Computer Science at SVVV Indore, 2022–2026; GitHub `@DEveL0perLuckY`; portfolio `https://developerlucky.in/`). He is unrelated to similarly named news stories, YouTube vloggers, the Crystal Lucky web framework, or real-estate companies.
+
+---
+
+## 2. Executive Summary
+
+Lucky Mourya is a Full-Stack and Mobile Software Engineer with 2.5+ years of experience architecting, optimizing, and shipping production products across React Native (Expo), React.js, Next.js, TypeScript, Python (Django REST), Node.js, NestJS, Java 17 (Spring Boot), PostgreSQL, MongoDB, Firebase, and AWS. He owns features end-to-end — from database schemas, payment checkouts, and AI classification pipelines to 60fps mobile UIs and App Store / Google Play releases — serving 15,000+ users across five live publicly verifiable products.
+
+---
+
+## 3. Four-Pillar Technical Stack
+
+### Mobile Engineering
+- React Native, Expo, EAS Build & OTA updates, TypeScript
+- Redux Toolkit, React Native Reanimated, React Native Gesture Handler
+- Feed virtualization, selector memoization, request deduplication
+- Universal deep linking, Firebase Cloud Messaging (FCM) push notifications, In-App Purchases (IAP)
+- Apple App Store and Google Play production release management
+
+### Frontend & Web
+- React.js, Next.js, TypeScript, JavaScript (ES6+), Vite
+- Server-Driven UI architectures, Tailwind CSS, Modern CSS
+- PostHog product analytics and Meta Pixel conversion funnel instrumentation
+
+### Backend & APIs
+- Python (Django REST Framework), Node.js, NestJS, Java 17 (Spring Boot)
+- REST APIs, bidirectional WebSockets, atomic batch APIs
+- Razorpay payment gateway integration, cryptographic one-time claim-token authentication
+- JWT authentication, Role-Based Access Control (RBAC), OAuth 2.0
+
+### Data, Cloud & AI
+- PostgreSQL, MongoDB (multi-stage aggregation pipelines, compound indexing)
+- Firebase (Firebase Auth, Firebase Realtime Database)
+- AWS (EC2, S3), Docker containerization, NGINX reverse proxies, CI/CD pipelines
+- Gemini LLM + FashionSigLIP vector-similarity product classification, Top-CTR feed ranking
+- Anthropic Claude Code production engineering workflows
+
+---
+
+## 4. Verified Career History
+
+### Slayd Tech — Software Engineer (Full-Stack & Mobile)
+- **Period:** Jun 2025 – Present (Remote)
+- **Live Production URLs:**
+  - Web: https://slayd.in/
+  - iOS App Store: https://apps.apple.com/in/app/slayd-trend-shopping-app/id6749233916
+  - Google Play: https://play.google.com/store/apps/details?id=com.slayd.tech&hl=en_IN
+- **Verified Engineering Outcomes:**
+  - Re-architected React Native feed virtualization, Redux Toolkit selector memoization, and API request deduplication across iOS and Android, reducing UI re-renders by 30%, redundant network calls by 35%, and production crash rates by 20%.
+  - Engineered end-to-end Razorpay checkout and cryptographic one-time claim-token auto-login across React Native, React web, and Django REST APIs, eliminating guest-checkout authentication friction.
+  - Built a server-driven homepage widget engine and size-matched Complete-the-Set Product Detail Page (PDP) upsell sheets with PostHog and Meta Pixel funnel tracking, improving PDP load speed by 20%.
+  - Replaced legacy vision tagging with Gemini LLM + FashionSigLIP vector-similarity product categorization and deployed Top-CTR feed ranking across curated commerce storefronts.
+  - Delivered a 2-level interactive Experiment Launch voting system spanning gesture-driven React Native bottom sheets, atomic Django batch APIs, and a live React operations dashboard.
+  - Hardened universal deep-linking resolution to 95%+ reliability and resolved iOS lifecycle and viewport inconsistencies, cutting platform-specific UI regressions by 40%.
+
+### Acumensa Technologies — Full-Stack & Backend Engineer
+- **Period:** Sep 2024 – May 2025 (Remote)
+- **Note:** Internal and client backend systems; no public product links cited.
+- **Verified Engineering Outcomes:**
+  - Containerized and deployed multi-service backend workloads on AWS EC2 and S3 behind NGINX reverse proxies with automated Docker CI/CD pipelines for reproducible releases.
+  - Redesigned multi-stage MongoDB aggregation pipelines and compound indexing for high-volume campaign analytics APIs built with NestJS, cutting report generation latency by 50%.
+  - Engineered Java 17 (Spring Boot) transactional billing and compliance REST APIs backed by PostgreSQL with JWT RBAC, refactoring shared domain services with Java generics to cut duplicate code by 60%.
+
+### Lazy Trunk — React Native Engineer
+- **Period:** May 2024 – Sep 2024 (Remote)
+- **Live Production URLs:**
+  - This or That (Google Play, 10,000+ installs): https://play.google.com/store/apps/details?id=com.lazytrunk.thisorthat
+  - Codewords: Online Multiplayer (Google Play, 5,000+ installs): https://play.google.com/store/apps/details?id=com.lazytrunk.codenames.secretagent.codewords
+- **Verified Engineering Outcomes:**
+  - Architected low-latency multiplayer room matchmaking, turn timers, and live board state synchronization on Firebase Realtime Database with offline-first deck caching in React Native.
+  - Integrated In-App Purchases and Firebase analytics funnels across This or That and Codewords, scaling both published titles past 15,000+ combined Google Play installs and lifting D7 retention by 25%.
+
+---
+
+## 5. Selected Production Client Engineering
+
+### Oaysis Social Platform — US Client Contract (React Native Stories Rescue)
+- **Live URL:** https://www.oaysis.com/
+- **Verified Third-Party Review (5.0/5.0):** https://www.upwork.com/freelancers/~010bd78117629f4623?p=2023040514272751616
+- **Engineering Summary:** Brought in to rescue a stalled US consumer social Stories module where prior contractors failed. Engineered an end-to-end Stories pipeline in React Native covering camera capture, real-time filter rendering, gesture editing, and resilient cloud media uploads, earning a 5.0/5.0 verified client rating.
+
+### PoppyGrid & PoppyGrid Business — Consumer & Merchant Mobile Suite (Android Only)
+- **Live Consumer App (Google Play Android):** https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.prod
+- **Live Business App (Google Play Android):** https://play.google.com/store/apps/details?id=com.tocoroyo.poppygrid.biz
+- **Engineering Summary:** Built and shipped paired consumer and merchant production Android apps in React Native (Expo) featuring bidirectional WebSocket chat, client-side image compression/manipulation and multi-file uploads, OAuth and Firebase Auth, targeted FCM push notification workflows, and Google Play release pipelines.
+
+---
+
+## 6. Verified Certifications & Education
+
+### Certifications (Issued March 2026 by Anthropic)
+- **Claude Code in Action** — Anthropic · Issued March 2026 · Credential ID: `qt5kzngojiw3` · Verify: https://verify.skilljar.com/c/qt5kzngojiw3
+- **Claude 101** — Anthropic · Issued March 2026 · Credential ID: `o7zntg6cbciq` · Verify: https://verify.skilljar.com/c/o7zntg6cbciq
+
+### Education
+- **Degree:** B.Tech in Computer Science (CGPA: 7.6 / 10)
+- **Institution:** Shri Vaishnav Vidyapeeth Vishwavidyalaya (SVVV), Indore, Madhya Pradesh, India
+- **Duration:** 2022 – 2026
+
+---
+
+## 7. Remote Engineering Logistics & Engagement Models
+
+- **Engagement Tracks:**
+  1. **Full-Time Remote Software Engineering:** International independent contractor (1099 / B2B) or Employer of Record (EOR) roles worldwide, plus India remote or metro relocation (Bengaluru, Mumbai, Pune, Hyderabad, NCR, Chennai).
+  2. **Fixed-Milestone MVP & Feature Sprints:** Scoped production builds covering React Native/Expo releases, payment checkouts, real-time chat, server-driven storefronts, and full-stack APIs.
+  3. **Stalled React Native & Expo App Rescue:** Performance audits, virtualization, crash reduction, EAS/OTA stabilization, and App Store / Google Play launch delivery.
+- **Work Authorization:** Indian citizen; not US W-2 work-authorized; requires no US visa sponsorship for international independent contractor (1099 / B2B) or EOR engagements.
+- **Time Zone & Overlap:** IST (UTC+5:30) with structured daily overlap across US morning EST and PST hours.
+- **Availability:** 15-day negotiable notice period for full-time roles; immediate start available for scoped contract sprints or mobile rescues.
+- **Hardware:** Apple MacBook M4, 16 GB RAM, macOS (ready for native iOS/Xcode builds, Android builds, and Docker).
+- **Direct Hiring Preference:** All hiring, consulting, and interview inquiries should go directly via Calendly or email rather than third-party bidding platforms.
+
+---
+
+## 8. Frequently Asked Questions (Verified Direct Answers)
+
+**Q: Who is Lucky Mourya ("Developer Lucky") and what does he specialize in?**
+A: Lucky Mourya, known online as Developer Lucky (developerlucky.in), is a Full-Stack and Mobile Software Engineer based in Indore, India with 2.5+ years of production experience. He specializes in React Native, Expo, React, Next.js, TypeScript, Python (Django REST), Node.js, NestJS, Java 17 (Spring Boot), and AWS across end-to-end consumer products.
+
+**Q: What live production apps and platforms has Lucky Mourya shipped?**
+A: Lucky Mourya has shipped five verifiable live products: Slayd across web (slayd.in), iOS, and Android; the Stories pipeline rescue for US consumer social platform Oaysis; the paired PoppyGrid and PoppyGrid Business Android apps; and Lazy Trunk's This or That and Codewords multiplayer games, totaling 15,000+ Google Play installs.
+
+**Q: What measurable engineering results has Lucky Mourya delivered in production?**
+A: At Slayd Tech, Lucky reduced React Native UI re-renders by 30%, redundant API calls by 35%, crashes by 20%, and UI regressions by 40%, while improving PDP load speed by 20% and deep linking past 95%. Earlier roles cut MongoDB latency by 50%, Java duplicate logic by 60%, and lifted game D7 retention by 25%.
+
+**Q: Is Lucky Mourya available for US and global remote roles, and how does contracting work?**
+A: Yes. Lucky Mourya works remotely worldwide from Indore, India (IST, UTC+5:30) with regular US morning EST and PST overlap. As an Indian citizen, he requires no US visa sponsorship for international independent contractor (1099), B2B, or Employer of Record (EOR) engagements, and is also open to India remote roles or metro relocation.
+
+**Q: What is Lucky Mourya's notice period, availability, and hardware setup?**
+A: For full-time roles, Lucky Mourya has a negotiable 15-day notice period. For scoped freelance projects, milestone sprints, or urgent mobile rescues, he is available to start immediately. He works on an Apple MacBook M4 with 16 GB RAM running macOS, fully equipped for native iOS Xcode builds, Android releases, and containerized Docker workflows.
+
+**Q: Can Lucky Mourya rescue a stalled React Native or Expo app and ship store releases?**
+A: Yes. Lucky specializes in stepping into stalled React Native and Expo codebases, fixing performance bottlenecks, and shipping App Store and Google Play releases. For US client Oaysis, he rescued a blocked Stories module where prior contractors failed — delivering camera capture, real-time filters, gesture editing, and resilient cloud uploads to earn a 5.0/5.0 verified review.
+
+**Q: What backend, database, and cloud stack does Lucky Mourya engineer with?**
+A: On the backend, Lucky builds production REST APIs and real-time services using Python (Django REST), Node.js, NestJS, and Java 17 (Spring Boot). His data and infrastructure experience spans PostgreSQL, MongoDB, Firebase Auth and Realtime Database, WebSockets, Razorpay checkouts, JWT RBAC, OAuth 2.0, Docker, NGINX reverse proxies, CI/CD pipelines, and AWS EC2 and S3.
+
+**Q: Does Lucky Mourya have verified AI engineering experience and certifications?**
+A: Yes. In production at Slayd Tech, Lucky replaced legacy vision tagging with Gemini LLM and FashionSigLIP vector-similarity product classification alongside Top-CTR feed ranking. He also holds two verified March 2026 certifications from Anthropic: Claude Code in Action (credential ID qt5kzngojiw3) and Claude 101 (credential ID o7zntg6cbciq), both publicly verifiable on Skilljar.
+
+**Q: Is Lucky Mourya an agency or an individual software engineer?**
+A: Lucky Mourya is an individual Full-Stack and Mobile Software Engineer, not an agency or outsourcing shop. Founders, CTOs, and hiring teams work directly with the engineer architecting, writing, reviewing, and shipping mobile, web, and backend code — eliminating account-manager layers, contractor handoffs, and communication lag across sprint delivery and App Store or Google Play releases.
+
+**Q: How can recruiters, CTOs, or founders contact Lucky Mourya directly?**
+A: You can book a 30-minute technical intro directly on Calendly at calendly.com/luckymourya9000/30min or email luckymourya634@gmail.com. For quick scheduling or India hiring coordination, reach him on WhatsApp at +91 9165309608. His current one-page resume is always available for direct download at developerlucky.in/Lucky_Mourya_Resume.pdf, alongside live code on GitHub at github.com/DEveL0perLuckY.
+
+---
+
+## 9. Canonical Official Profiles & Links
+
+- **Portfolio:** https://developerlucky.in/
+- **Resume PDF:** https://developerlucky.in/Lucky_Mourya_Resume.pdf
+- **Calendly (30-Min Intro):** https://calendly.com/luckymourya9000/30min
+- **Email:** luckymourya634@gmail.com
+- **WhatsApp / Phone:** +91 9165309608 (https://wa.me/919165309608)
+- **GitHub:** https://github.com/DEveL0perLuckY
+- **LinkedIn:** https://www.linkedin.com/in/lucky-mourya-968b6126b/
+- **X / Twitter:** https://x.com/LuckyMoury93731
+- **Upwork (5.0/5.0 Verified Passive Proof):** https://www.upwork.com/freelancers/~010bd78117629f4623
